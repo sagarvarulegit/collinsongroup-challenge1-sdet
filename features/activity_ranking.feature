@@ -15,6 +15,7 @@ Feature: 7-Day Weather-Based Activity Suitability Ranking
       When I request 7-day activity rankings for city "Rome"
       Then the activity ranking response status should be 200
       And the activity ranking response should conform to the ActivityRankingResponse contract
+      And Open-Meteo should have been queried for a 7-day forecast near latitude 41.89 and longitude 12.51
       And the resolved location should be "Rome" in country "IT"
       And the forecast should cover 7 consecutive days
       And every forecast day should include all 4 canonical activities ranked 1 to 4 by descending suitability score
@@ -67,6 +68,15 @@ Feature: 7-Day Weather-Based Activity Suitability Ranking
       And on every forecast day "Indoor Sightseeing" should be ranked 1
       And on every forecast day "Outdoor Sightseeing" should have band "POOR"
       And the reasoning for "Indoor Sightseeing" on day 1 should reference "rain" or "storm"
+
+    Scenario: Extreme desert heatwave with clear dry skies ranks Indoor Sightseeing above Outdoor Sightseeing
+      Given Open-Meteo forecasts "extreme-desert-heatwave" weather for "Dubai"
+      When I request 7-day activity rankings for city "Dubai"
+      Then the activity ranking response status should be 200
+      And the activity ranking response should conform to the ActivityRankingResponse contract
+      And on every forecast day "Indoor Sightseeing" should be ranked 1
+      And on every forecast day "Outdoor Sightseeing" should have a lower suitability score than "Indoor Sightseeing"
+      And the reasoning for "Outdoor Sightseeing" on day 1 should reference "heat" or "42"
 
   Rule: Multi-day weather transitions differentiate suitability across days of the week
 

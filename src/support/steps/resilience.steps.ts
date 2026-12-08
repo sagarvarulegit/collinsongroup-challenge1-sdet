@@ -1,4 +1,4 @@
-import { Given, Then } from '@cucumber/cucumber';
+import { Given, Then, When } from '@cucumber/cucumber';
 import { expect } from 'expect';
 import {
   AmbiguousLocationResponseSchema,
@@ -26,6 +26,15 @@ Given(
       kind: 'delay_timeout',
       delayMs,
       target: 'forecast',
+    });
+  }
+);
+
+When(
+  'I request 7-day activity rankings with raw locationId {string}',
+  async function (this: ActivityTestWorld, rawLocationId: string) {
+    this.lastResponse = await this.apiClient.getActivityRankings({
+      locationId: rawLocationId,
     });
   }
 );

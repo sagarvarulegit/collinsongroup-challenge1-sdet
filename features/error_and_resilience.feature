@@ -32,6 +32,31 @@ Feature: Input Validation, Location Ambiguity, and Open-Meteo Fault Resilience
       And the error response should have code "INVALID_QUERY" with retryable "false"
       And no upstream requests should have been sent to Open-Meteo
 
+    Scenario Outline: Out-of-range result limit values on location search are rejected with 400 Bad Request
+      Given the Open-Meteo geocoding service is available
+      When I search for locations matching "Lon" with a limit of <invalidLimit>
+      Then the error response status should be 400
+      And the error response should have code "INVALID_QUERY" with retryable "false"
+      And no upstream requests should have been sent to Open-Meteo
+
+      Examples:
+        | invalidLimit |
+        | 0            |
+        | -5           |
+        | 500          |
+
+    Scenario Outline: Malformed or non-positive locationId parameters are rejected with 400 Bad Request
+      Given the Open-Meteo geocoding and weather services are available
+      When I request 7-day activity rankings with raw locationId "<invalidLocationId>"
+      Then the error response status should be 400
+      And the error response should have code "INVALID_QUERY" with retryable "false"
+      And no upstream requests should have been sent to Open-Meteo
+
+      Examples:
+        | invalidLocationId |
+        | invalid-id        |
+        | -42               |
+
     @smoke
     Scenario: Unknown city on activity rankings returns 404 Not Found with LOCATION_NOT_FOUND
       Given the Open-Meteo geocoding and weather services are available
@@ -50,6 +75,13 @@ Feature: Input Validation, Location Ambiguity, and Open-Meteo Fault Resilience
     @smoke
     Scenario: Open-Meteo 503 outage returns a retryable 503 upstream error without leaking internal details
       Given Open-Meteo responds with HTTP 503 and reason "Upstream weather model maintenance"
+      When I request 7-day activity rankings for city "Rome"
+      Then the error response status should be 503
+      And the error response should have code "UPSTREAM_WEATHER_UNAVAILABLE" with retryable "true"
+      And the error message should not leak stack traces or internal upstream hostnames
+
+    Scenario: Open-Meteo 429 rate limiting returns a retryable 503 upstream error without leaking internal details
+      Given Open-Meteo responds with HTTP 429 and reason "Daily API request limit exceeded"
       When I request 7-day activity rankings for city "Rome"
       Then the error response status should be 503
       And the error response should have code "UPSTREAM_WEATHER_UNAVAILABLE" with retryable "true"

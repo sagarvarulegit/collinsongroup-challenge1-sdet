@@ -17,6 +17,7 @@ const VALID_PROFILES = new Set<WeatherProfileName>([
   'coastal-surf-swell',
   'mild-clear-sightseeing',
   'severe-storm-washout',
+  'extreme-desert-heatwave',
   'shifting-7day-front',
   'null-corrupted-datapoints',
 ]);
@@ -115,6 +116,32 @@ Then(
       'ActivityRankingResponseSchema'
     );
     expect(payload.dailyRankings).toHaveLength(7);
+  }
+);
+
+Then(
+  'Open-Meteo should have been queried for a 7-day forecast near latitude {float} and longitude {float}',
+  function (
+    this: ActivityTestWorld,
+    expectedLat: number,
+    expectedLon: number
+  ) {
+    const forecastCalls = this.openMeteoMock
+      .getRecordedRequests()
+      .filter((req) => req.pathname === '/v1/forecast');
+    expect(forecastCalls.length).toBeGreaterThanOrEqual(1);
+
+    const matchingCall = forecastCalls.find((call) => {
+      const lat = Number.parseFloat(call.query.latitude ?? '');
+      const lon = Number.parseFloat(call.query.longitude ?? '');
+      return (
+        !Number.isNaN(lat) &&
+        !Number.isNaN(lon) &&
+        Math.abs(lat - expectedLat) < 0.25 &&
+        Math.abs(lon - expectedLon) < 0.25
+      );
+    });
+    expect(matchingCall).toBeDefined();
   }
 );
 

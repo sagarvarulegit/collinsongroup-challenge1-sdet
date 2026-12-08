@@ -3,6 +3,7 @@ export type WeatherProfileName =
   | 'coastal-surf-swell'
   | 'mild-clear-sightseeing'
   | 'severe-storm-washout'
+  | 'extreme-desert-heatwave'
   | 'shifting-7day-front'
   | 'null-corrupted-datapoints';
 
@@ -118,6 +119,17 @@ const UNIFORM_PROFILES: Record<
     snowfallCm: 0,
     windMaxKmh: 66.0,
     waveHeightMaxM: null,
+  },
+  // WMO 0: Clear sky & dry, but extreme 42.5°C heatwave and flat water (unsafe for outdoor walking)
+  'extreme-desert-heatwave': {
+    weatherCode: 0,
+    tempMaxC: 42.5,
+    tempMinC: 31.0,
+    precipitationMm: 0,
+    rainMm: 0,
+    snowfallCm: 0,
+    windMaxKmh: 14.0,
+    waveHeightMaxM: 0.3,
   },
 };
 

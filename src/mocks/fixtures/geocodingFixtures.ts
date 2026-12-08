@@ -154,6 +154,48 @@ export const GEOCODING_CATALOG: readonly OpenMeteoGeocodingResult[] = [
     population: 12325232,
     coastal: false,
   },
+  {
+    id: 292223,
+    name: 'Dubai',
+    latitude: 25.07725,
+    longitude: 55.30927,
+    elevation: 5,
+    feature_code: 'PPLA',
+    country_code: 'AE',
+    country: 'United Arab Emirates',
+    admin1: 'Dubai',
+    timezone: 'Asia/Dubai',
+    population: 3331420,
+    coastal: true,
+  },
+  {
+    id: 2636713,
+    name: 'Stratford-upon-Avon',
+    latitude: 52.19166,
+    longitude: -1.70734,
+    elevation: 72,
+    feature_code: 'PPL',
+    country_code: 'GB',
+    country: 'United Kingdom',
+    admin1: 'England',
+    timezone: 'Europe/London',
+    population: 27830,
+    coastal: false,
+  },
+  {
+    id: 6324733,
+    name: "St. John's",
+    latitude: 47.56494,
+    longitude: -52.70931,
+    elevation: 11,
+    feature_code: 'PPLA',
+    country_code: 'CA',
+    country: 'Canada',
+    admin1: 'Newfoundland and Labrador',
+    timezone: 'America/St_Johns',
+    population: 113948,
+    coastal: true,
+  },
 ];
 
 export function normalizeLocationText(input: string): string {
@@ -164,12 +206,21 @@ export function normalizeLocationText(input: string): string {
     .trim();
 }
 
+export function normalizeLoosePunctuation(input: string): string {
+  return normalizeLocationText(input)
+    .replace(/[.'’]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function searchGeocodingCatalog(
   rawQuery: string,
   count = 10,
   countryCode?: string
 ): OpenMeteoGeocodingResult[] {
   const normalized = normalizeLocationText(rawQuery);
+  const looseQuery = normalizeLoosePunctuation(rawQuery);
   if (normalized.length < 2) {
     return [];
   }
@@ -179,11 +230,20 @@ export function searchGeocodingCatalog(
       return false;
     }
     const candidateName = normalizeLocationText(entry.name);
+    const looseCandidate = normalizeLoosePunctuation(entry.name);
     const shortAlias = candidateName.split('-')[0] ?? candidateName;
     if (normalized.length === 2) {
-      return candidateName === normalized || shortAlias === normalized;
+      return (
+        candidateName === normalized ||
+        shortAlias === normalized ||
+        looseCandidate === looseQuery
+      );
     }
-    return candidateName.startsWith(normalized) || shortAlias.startsWith(normalized);
+    return (
+      candidateName.startsWith(normalized) ||
+      shortAlias.startsWith(normalized) ||
+      (looseQuery.length >= 3 && looseCandidate.startsWith(looseQuery))
+    );
   })
     .slice()
     .sort((a, b) => (b.population ?? 0) - (a.population ?? 0))

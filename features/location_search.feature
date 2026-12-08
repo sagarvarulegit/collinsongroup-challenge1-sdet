@@ -48,6 +48,17 @@ Feature: City and Town Location Discovery for Typeahead UX
         | ZURICH     | Zürich       | CH                  |
         | sao paulo  | São Paulo    | BR                  |
 
+    Scenario Outline: Town and city names containing hyphens, periods, and apostrophes resolve accurately
+      When I search for locations matching "<typedInput>"
+      Then the location search response status should be 200
+      And the top location match should be "<expectedCity>" in country "<expectedCountryCode>"
+
+      Examples:
+        | typedInput          | expectedCity        | expectedCountryCode |
+        | Stratford-upon-Avon | Stratford-upon-Avon | GB                  |
+        | St. John's          | St. John's          | CA                  |
+        | St Johns            | St. John's          | CA                  |
+
     Scenario: Unmatched city prefix returns an empty match list instead of an error state
       When I search for locations matching "Xyzzyville"
       Then the location search response status should be 200

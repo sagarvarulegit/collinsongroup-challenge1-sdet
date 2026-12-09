@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="100%" height="100%" role="img" aria-label="Color-coded meteorological test regimes including the 42.5C extreme heatwave trap">
+  <defs>
+    <linearGradient id="c1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0C4A6E" />
+    </linearGradient>
+    <linearGradient id="c2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+    <linearGradient id="c3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="c4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#3B0764" />
+    </linearGradient>
+    <linearGradient id="c5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card 1: Alpine Snow -->
+  <rect x="16" y="12" width="220" height="212" rx="16" fill="url(#c1)" stroke="#7DD3FC" stroke-width="1.5" />
+  <text x="34" y="42" fill="#BAE6FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">CHAMONIX • FR</text>
+  <text x="34" y="72" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Alpine Blizzard</text>
+  <text x="34" y="102" fill="#E0F2FE" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">-3.5°C • 18.5cm Snow</text>
+  <text x="34" y="124" fill="#BAE6FD" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">WMO 75 • Inland</text>
+  <rect x="34" y="148" width="184" height="56" rx="10" fill="#082F49" fill-opacity="0.75" />
+  <text x="126" y="170" text-anchor="middle" fill="#7DD3FC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">EXPECTED #1 WINNER</text>
+  <text x="126" y="192" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="800">Skiing (EXCELLENT)</text>
+
+  <!-- Card 2: Coastal Swell -->
+  <rect x="252" y="12" width="220" height="212" rx="16" fill="url(#c2)" stroke="#5EEAD4" stroke-width="1.5" />
+  <text x="270" y="42" fill="#99F6E4" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">NEWQUAY • GB</text>
+  <text x="270" y="72" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Coastal Swell</text>
+  <text x="270" y="102" fill="#CCFBF1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">24.0°C • 1.8m Waves</text>
+  <text x="270" y="124" fill="#99F6E4" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">WMO 1 • 19km/h Breeze</text>
+  <rect x="270" y="148" width="184" height="56" rx="10" fill="#022C22" fill-opacity="0.75" />
+  <text x="362" y="170" text-anchor="middle" fill="#5EEAD4" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">EXPECTED #1 WINNER</text>
+  <text x="362" y="192" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="800">Surfing (Rank #1)</text>
+
+  <!-- Card 3: Mild & Clear -->
+  <rect x="488" y="12" width="220" height="212" rx="16" fill="url(#c3)" stroke="#FCD34D" stroke-width="1.5" />
+  <text x="506" y="42" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">ROME • IT</text>
+  <text x="506" y="72" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Mild Sunshine</text>
+  <text x="506" y="102" fill="#FEF3C7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">22.0°C • 0mm Rain</text>
+  <text x="506" y="124" fill="#FDE68A" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">WMO 0 Clear • Inland</text>
+  <rect x="506" y="148" width="184" height="56" rx="10" fill="#451A03" fill-opacity="0.75" />
+  <text x="598" y="170" text-anchor="middle" fill="#FCD34D" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">EXPECTED #1 WINNER</text>
+  <text x="598" y="192" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="800">Outdoor Sightseeing</text>
+
+  <!-- Card 4: Storm Washout -->
+  <rect x="724" y="12" width="220" height="212" rx="16" fill="url(#c4)" stroke="#C4B5FD" stroke-width="1.5" />
+  <text x="742" y="42" fill="#DDD6FE" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">LONDON • GB</text>
+  <text x="742" y="72" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Storm Washout</text>
+  <text x="742" y="102" fill="#EDE9FE" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">9.0°C • 34mm Rain</text>
+  <text x="742" y="124" fill="#DDD6FE" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">WMO 95 • 66km/h Gale</text>
+  <rect x="742" y="148" width="184" height="56" rx="10" fill="#2E1065" fill-opacity="0.75" />
+  <text x="834" y="170" text-anchor="middle" fill="#C4B5FD" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">EXPECTED #1 WINNER</text>
+  <text x="834" y="192" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="800">Indoor Sightseeing</text>
+
+  <!-- Card 5: Extreme Heatwave Trap -->
+  <rect x="960" y="12" width="224" height="212" rx="16" fill="url(#c5)" stroke="#FDA4AF" stroke-width="2" />
+  <rect x="976" y="24" width="114" height="20" rx="10" fill="#4C0519" />
+  <text x="1033" y="38" text-anchor="middle" fill="#FECDD3" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="800">EDGE-CASE TRAP</text>
+  <text x="978" y="72" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800">42.5°C Heatwave</text>
+  <text x="978" y="102" fill="#FFE4E6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">Dubai • Clear Sky (0mm)</text>
+  <text x="978" y="124" fill="#FECDD3" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Catches naive "Clear=Outdoor"</text>
+  <rect x="978" y="148" width="188" height="56" rx="10" fill="#4C0519" fill-opacity="0.82" />
+  <text x="1072" y="170" text-anchor="middle" fill="#FDA4AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">EXPECTED #1 WINNER</text>
+  <text x="1072" y="192" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="800">Indoor Sightseeing</text>
+</svg>

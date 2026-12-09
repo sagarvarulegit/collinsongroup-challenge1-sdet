@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="100%" role="img" aria-label="Terminal execution demo of npm test showing meaningful Spec-First Red State">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#161B26" />
+    </linearGradient>
+    <linearGradient id="termHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="50%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#311042" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Terminal Window -->
+  <rect x="1" y="1" width="1198" height="368" rx="16" fill="url(#termBg)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Window Title Bar -->
+  <path d="M 1 17 Q 1 1 17 1 L 1183 1 Q 1199 1 1199 17 L 1199 46 L 1 46 Z" fill="url(#termHeader)" />
+  <line x1="1" y1="46" x2="1199" y2="46" stroke="#334155" stroke-width="1" />
+
+  <!-- macOS Traffic Lights -->
+  <circle cx="28" cy="24" r="6.5" fill="#FF5F56" />
+  <circle cx="48" cy="24" r="6.5" fill="#FFBD2E" />
+  <circle cx="68" cy="24" r="6.5" fill="#27C93F" />
+
+  <!-- Terminal Title & Status Pills -->
+  <text x="600" y="29" text-anchor="middle" fill="#E2E8F0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="700">zsh — collinsongroup-challenge1-sdet — npm test</text>
+  <rect x="1038" y="12" width="142" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1" />
+  <text x="1109" y="28" text-anchor="middle" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">0.24s • Strict TS</text>
+
+  <!-- Command Prompt Line -->
+  <text x="32" y="80" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="700">➜</text>
+  <text x="54" y="80" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="700">collinsongroup-challenge1-sdet</text>
+  <text x="318" y="80" fill="#F8FAFC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="14">npm test</text>
+
+  <!-- BeforeAll Simulator Boot Banner -->
+  <rect x="32" y="96" width="1136" height="32" rx="8" fill="#083344" fill-opacity="0.65" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="1" />
+  <text x="48" y="117" fill="#22D3EE" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="700">[BeforeAll]</text>
+  <text x="142" y="117" fill="#E0F2FE" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5">Open-Meteo HTTP Simulator booted @ http://127.0.0.1:4010 (/v1/search • /v1/get • /v1/forecast • /v1/marine)</text>
+
+  <!-- Scenario Execution Trace -->
+  <text x="32" y="154" fill="#C084FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13.5" font-weight="700">Scenario: Extreme desert heatwave with clear dry skies ranks Indoor Sightseeing above Outdoor Sightseeing</text>
+
+  <text x="48" y="180" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13">✔ Given</text>
+  <text x="114" y="180" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13">Open-Meteo forecasts</text>
+  <text x="284" y="180" fill="#FBBF24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="700">"extreme-desert-heatwave"</text>
+  <text x="494" y="180" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13">weather for</text>
+  <text x="588" y="180" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="700">"Dubai"</text>
+
+  <text x="48" y="204" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13">✔ When</text>
+  <text x="114" y="204" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13">I request 7-day activity rankings for city</text>
+  <text x="454" y="204" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="700">"Dubai"</text>
+
+  <text x="48" y="228" fill="#FB7185" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="700">✖ Then</text>
+  <text x="114" y="228" fill="#FDA4AF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" font-weight="600">the activity ranking response status should be 200</text>
+
+  <!-- Highlighted Diagnostic Red-State Card -->
+  <rect x="64" y="240" width="1104" height="82" rx="8" fill="#4C0519" fill-opacity="0.55" stroke="#F43F5E" stroke-opacity="0.65" stroke-width="1" />
+  <rect x="64" y="240" width="5" height="82" rx="2.5" fill="#FB7185" />
+  <text x="84" y="262" fill="#FDA4AF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="700">Error: [SPEC-FIRST RED STATE] Expected HTTP 200 (ActivityRankingResponse), but No SUT reachable at 127.0.0.1:3000</text>
+  <text x="84" y="284" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12">Attempted Request : GET http://127.0.0.1:3000/api/v1/activities/rankings?city=Dubai</text>
+  <text x="84" y="306" fill="#67E8F9" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12">Upstream Stub     : Open-Meteo Simulator @ http://127.0.0.1:4010 [overrides={dubai-&gt;extreme-desert-heatwave}, healthy]</text>
+
+  <!-- Footer Summary Strip -->
+  <text x="32" y="348" fill="#FB7185" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="700">33 scenarios (33 spec-first red)</text>
+  <text x="294" y="348" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5">•</text>
+  <text x="314" y="348" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="700">0 undefined steps</text>
+  <text x="462" y="348" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5">•</text>
+  <text x="482" y="348" fill="#A78BFA" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5">HTML &amp; JSON traces -&gt; reports/cucumber-report.html</text>
+  <rect x="880" y="335" width="9" height="16" fill="#34D399">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite" />
+  </rect>
+</svg>

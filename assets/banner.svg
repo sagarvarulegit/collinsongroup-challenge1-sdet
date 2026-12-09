@@ -1,97 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%" role="img" aria-label="Activity Ranking API — Specification-First BDD Test Suite">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%" role="img" aria-label="Activity Ranking API — Specification-First BDD Test Suite">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120" />
-      <stop offset="55%" stop-color="#111C35" />
-      <stop offset="100%" stop-color="#1E1B4B" />
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D1A" />
+      <stop offset="45%" stop-color="#111836" />
+      <stop offset="100%" stop-color="#1E1136" />
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="rainbowBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="25%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="75%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="subGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#818CF8" />
-      <stop offset="100%" stop-color="#C084FC" />
+      <stop offset="50%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#FBBF24" />
     </linearGradient>
-    <radialGradient id="glowCyan" cx="18%" cy="20%" r="45%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    <linearGradient id="skiCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#082F49" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="surfCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065F46" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#064E3B" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="outdoorCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350F" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#451A03" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="indoorCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#581C87" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.95" />
+    </linearGradient>
+    <radialGradient id="orbCyan" cx="15%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glowIndigo" cx="85%" cy="80%" r="50%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20" />
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    <radialGradient id="orbPink" cx="88%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0" />
     </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1" />
+    <radialGradient id="orbAmber" cx="52%" cy="92%" r="45%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="heroGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E2E8F0" stroke-opacity="0.05" stroke-width="1" />
     </pattern>
   </defs>
 
-  <!-- Outer Frame -->
-  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#bgGrad)" stroke="#334155" stroke-width="1.5" />
-  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#grid)" />
-  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#glowCyan)" />
-  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#glowIndigo)" />
+  <!-- Canvas & Colorful Aurora Washes -->
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="url(#heroBg)" stroke="#334155" stroke-width="1.5" />
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="url(#heroGrid)" />
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="url(#orbCyan)" />
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="url(#orbPink)" />
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="url(#orbAmber)" />
 
-  <!-- Top Accent Line -->
-  <rect x="64" y="1" width="260" height="3" rx="1.5" fill="url(#accentGrad)" />
+  <!-- Top Full-Spectrum Accent Strip -->
+  <rect x="20" y="1" width="1160" height="4" rx="2" fill="url(#rainbowBar)" />
 
-  <!-- Top Eyebrow Pill -->
-  <rect x="64" y="42" width="478" height="30" rx="15" fill="#1E293B" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
-  <circle cx="84" cy="57" r="4" fill="#38BDF8" />
-  <text x="98" y="61" fill="#BAE6FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">SPECIFICATION-FIRST BDD SUITE  •  TYPESCRIPT + CUCUMBER + ZOD</text>
+  <!-- Eyebrow Pill -->
+  <rect x="56" y="34" width="494" height="30" rx="15" fill="#0F172A" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2" />
+  <circle cx="76" cy="49" r="4.5" fill="#38BDF8">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="92" y="53" fill="#7DD3FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">SPECIFICATION-FIRST BDD SUITE  •  TYPESCRIPT + CUCUMBER + ZOD</text>
 
-  <!-- Main Title -->
-  <text x="64" y="128" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">Activity Ranking API</text>
+  <!-- Main Headline & Gradient Subheadline -->
+  <text x="56" y="114" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8">Activity Ranking API</text>
+  <text x="56" y="150" fill="url(#subGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="700">7-Day City Weather Forecast &amp; Suitability Specification Suite</text>
+  <text x="56" y="182" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="400">Executable Gherkin scenarios, runtime Zod v4 contracts, and an in-process Open-Meteo simulator.</text>
 
-  <!-- Subtitle -->
-  <text x="64" y="168" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Executable Gherkin specifications, strict Zod v4 contracts, and an in-process</text>
-  <text x="64" y="193" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Open-Meteo HTTP simulator engineered around real travel frontend UX.</text>
+  <!-- Top-Right 2x2 Colorful Metric Tiles -->
+  <!-- Tile 1: Violet -->
+  <rect x="762" y="34" width="184" height="68" rx="12" fill="#2E1065" fill-opacity="0.72" stroke="#A855F7" stroke-opacity="0.6" stroke-width="1.2" />
+  <text x="780" y="60" fill="#E9D5FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">BDD COVERAGE</text>
+  <text x="780" y="86" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="18" font-weight="800">33 Scenarios</text>
 
-  <!-- 4 Canonical Activity Pills -->
-  <!-- Skiing -->
-  <rect x="64" y="234" width="98" height="34" rx="17" fill="#0F172A" fill-opacity="0.8" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
-  <circle cx="83" cy="251" r="4.5" fill="#38BDF8" />
-  <text x="97" y="256" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Skiing</text>
+  <!-- Tile 2: Cyan -->
+  <rect x="960" y="34" width="184" height="68" rx="12" fill="#083344" fill-opacity="0.78" stroke="#06B6D4" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="978" y="60" fill="#A5F3FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">OPEN-METEO STUB</text>
+  <text x="978" y="86" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="18" font-weight="800">HTTP :4010</text>
 
-  <!-- Surfing -->
-  <rect x="174" y="234" width="104" height="34" rx="17" fill="#0F172A" fill-opacity="0.8" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1" />
-  <circle cx="193" cy="251" r="4.5" fill="#2DD4BF" />
-  <text x="207" y="256" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Surfing</text>
+  <!-- Tile 3: Emerald -->
+  <rect x="762" y="114" width="184" height="68" rx="12" fill="#022C22" fill-opacity="0.78" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="780" y="140" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">CONTRACT ENGINE</text>
+  <text x="780" y="166" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="17" font-weight="800">TS 5.8 + Zod 4</text>
 
-  <!-- Outdoor Sightseeing -->
-  <rect x="290" y="234" width="188" height="34" rx="17" fill="#0F172A" fill-opacity="0.8" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1" />
-  <circle cx="309" cy="251" r="4.5" fill="#FBBF24" />
-  <text x="323" y="256" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Outdoor Sightseeing</text>
+  <!-- Tile 4: Coral Spec-First Red -->
+  <rect x="960" y="114" width="184" height="68" rx="12" fill="#4C0519" fill-opacity="0.78" stroke="#F43F5E" stroke-opacity="0.7" stroke-width="1.2" />
+  <circle cx="982" cy="136" r="4.5" fill="#FB7185">
+    <animate attributeName="r" values="4;5.5;4" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="994" y="140" fill="#FECDD3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">ABSENT-SUT MODE</text>
+  <text x="978" y="166" fill="#FDA4AF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16.5" font-weight="800">Spec-First Red</text>
 
-  <!-- Indoor Sightseeing -->
-  <rect x="490" y="234" width="178" height="34" rx="17" fill="#0F172A" fill-opacity="0.8" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1" />
-  <circle cx="509" cy="251" r="4.5" fill="#A78BFA" />
-  <text x="523" y="256" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Indoor Sightseeing</text>
+  <!-- Bottom 4 Full-Color Activity Suitability Cards -->
+  <!-- Card 1: Skiing (Ice Blue) -->
+  <rect x="56" y="214" width="254" height="114" rx="14" fill="url(#skiCard)" stroke="#38BDF8" stroke-width="1.4" />
+  <circle cx="88" cy="246" r="16" fill="#0284C7" fill-opacity="0.45" stroke="#7DD3FC" stroke-width="1.2" />
+  <path d="M88 236 L88 256 M78 246 L98 246 M81 239 L95 253 M95 239 L81 253" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" />
+  <text x="114" y="251" fill="#F0F9FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="800">Skiing</text>
+  <text x="74" y="280" fill="#BAE6FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5">Heavy snowfall &amp; sub-zero air</text>
+  <rect x="74" y="292" width="166" height="22" rx="11" fill="#0369A1" />
+  <text x="157" y="307" text-anchor="middle" fill="#E0F2FE" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">18.5cm Snow • -3.5°C</text>
 
-  <!-- Right-Side Telemetry / Architecture Card -->
-  <rect x="772" y="38" width="372" height="244" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155" stroke-width="1.2" />
-  <!-- Window Header -->
-  <circle cx="796" cy="61" r="4.5" fill="#F87171" />
-  <circle cx="812" cy="61" r="4.5" fill="#FBBF24" />
-  <circle cx="828" cy="61" r="4.5" fill="#34D399" />
-  <text x="848" y="65" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600">spec-harness-overview</text>
-  <line x1="772" y1="81" x2="1144" y2="81" stroke="#1E293B" stroke-width="1.2" />
+  <!-- Card 2: Surfing (Emerald Teal) -->
+  <rect x="334" y="214" width="254" height="114" rx="14" fill="url(#surfCard)" stroke="#34D399" stroke-width="1.4" />
+  <circle cx="366" cy="246" r="16" fill="#059669" fill-opacity="0.45" stroke="#6EE7B7" stroke-width="1.2" />
+  <path d="M356 248 Q361 240 366 246 T376 244 M356 254 Q361 248 366 253 T376 251" fill="none" stroke="#D1FAE5" stroke-width="2" stroke-linecap="round" />
+  <text x="392" y="251" fill="#ECFDF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="800">Surfing</text>
+  <text x="352" y="280" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5">Clean coastal swell &amp; warm air</text>
+  <rect x="352" y="292" width="174" height="22" rx="11" fill="#047857" />
+  <text x="439" y="307" text-anchor="middle" fill="#D1FAE5" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">1.8m Swell • 24°C Air</text>
 
-  <!-- Row 1 -->
-  <text x="796" y="116" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="500">BDD Coverage</text>
-  <text x="1120" y="116" text-anchor="end" fill="#F8FAFC" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="700">33 Scenarios / 3 Suites</text>
-  <line x1="796" y1="132" x2="1120" y2="132" stroke="#1E293B" stroke-width="1" />
+  <!-- Card 3: Outdoor Sightseeing (Golden Amber) -->
+  <rect x="612" y="214" width="254" height="114" rx="14" fill="url(#outdoorCard)" stroke="#FBBF24" stroke-width="1.4" />
+  <circle cx="644" cy="246" r="16" fill="#D97706" fill-opacity="0.45" stroke="#FDE68A" stroke-width="1.2" />
+  <circle cx="644" cy="246" r="5.5" fill="#FEF3C7" />
+  <path d="M644 235 L644 237 M644 255 L644 257 M633 246 L635 246 M653 246 L655 246" stroke="#FEF3C7" stroke-width="2" stroke-linecap="round" />
+  <text x="670" y="251" fill="#FFFBEB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="800">Outdoor Sightseeing</text>
+  <text x="630" y="280" fill="#FDE68A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5">Dry clear skies &amp; mild breeze</text>
+  <rect x="630" y="292" width="176" height="22" rx="11" fill="#B45309" />
+  <text x="718" y="307" text-anchor="middle" fill="#FEF3C7" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">WMO 0 Clear • 22.0°C</text>
 
-  <!-- Row 2 -->
-  <text x="796" y="158" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="500">Open-Meteo Stub</text>
-  <text x="1120" y="158" text-anchor="end" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="700">In-Process HTTP (:4010)</text>
-  <line x1="796" y1="174" x2="1120" y2="174" stroke="#1E293B" stroke-width="1" />
-
-  <!-- Row 3 -->
-  <text x="796" y="200" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="500">Contract Engine</text>
-  <text x="1120" y="200" text-anchor="end" fill="#C084FC" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="700">TypeScript 5.8 + Zod v4</text>
-  <line x1="796" y1="216" x2="1120" y2="216" stroke="#1E293B" stroke-width="1" />
-
-  <!-- Row 4 -->
-  <text x="796" y="246" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="500">Absent-SUT Mode</text>
-  <rect x="958" y="229" width="162" height="26" rx="13" fill="#450A0A" fill-opacity="0.75" stroke="#F87171" stroke-opacity="0.55" stroke-width="1" />
-  <circle cx="974" cy="242" r="4" fill="#F87171" />
-  <text x="1108" y="246" text-anchor="end" fill="#FCA5A5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">Spec-First Red</text>
+  <!-- Card 4: Indoor Sightseeing (Electric Violet-Pink) -->
+  <rect x="890" y="214" width="254" height="114" rx="14" fill="url(#indoorCard)" stroke="#E879F9" stroke-width="1.4" />
+  <circle cx="922" cy="246" r="16" fill="#9333EA" fill-opacity="0.45" stroke="#F5D0FE" stroke-width="1.2" />
+  <path d="M913 243 L922 237 L931 243 Z M915 244 L915 253 M922 244 L922 253 M929 244 L929 253 M912 254 L932 254" fill="none" stroke="#FAE8FF" stroke-width="1.8" stroke-linecap="round" />
+  <text x="948" y="251" fill="#FAF5FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="800">Indoor Sightseeing</text>
+  <text x="908" y="280" fill="#F5D0FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5">Storm shelter &amp; 42.5°C heatwave</text>
+  <rect x="908" y="292" width="190" height="22" rx="11" fill="#7E22CE" />
+  <text x="1003" y="307" text-anchor="middle" fill="#FAE8FF" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700">Storms &amp; Heatwave Trap</text>
 </svg>

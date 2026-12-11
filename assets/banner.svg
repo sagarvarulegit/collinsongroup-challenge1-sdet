@@ -60,16 +60,16 @@
   <rect x="20" y="1" width="1160" height="4" rx="2" fill="url(#topBar)" />
 
   <!-- Eyebrow Pill -->
-  <rect x="56" y="34" width="494" height="30" rx="15" fill="#2E1065" fill-opacity="0.88" stroke="#E879F9" stroke-opacity="0.65" stroke-width="1.2" />
+  <rect x="56" y="34" width="576" height="30" rx="15" fill="#2E1065" fill-opacity="0.88" stroke="#E879F9" stroke-opacity="0.65" stroke-width="1.2" />
   <circle cx="76" cy="49" r="4.5" fill="#F472B6">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
   </circle>
-  <text x="92" y="53" fill="#F5D0FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">SPECIFICATION-FIRST BDD SUITE  •  TYPESCRIPT + CUCUMBER + ZOD</text>
+  <text x="92" y="53" fill="#F5D0FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.1">DUAL-ENGINE BDD SUITE  •  CUCUMBER + PLAYWRIGHT + NATIVE FETCH + ZOD</text>
 
   <!-- Main Headline & Purple-Pink Subheadline -->
   <text x="56" y="114" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8">Activity Ranking API</text>
   <text x="56" y="150" fill="url(#subGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="700">7-Day City Weather Forecast &amp; Suitability Specification Suite</text>
-  <text x="56" y="182" fill="#E9D5FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="400">Executable Gherkin scenarios, runtime Zod v4 contracts, and an in-process Open-Meteo simulator.</text>
+  <text x="56" y="182" fill="#E9D5FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14.5" font-weight="400">Switch seamlessly between Playwright APIRequestContext &amp; zero-dependency Native Fetch.</text>
 
   <!-- Top-Right 2x2 Purple-Pink Metric Tiles -->
   <!-- Tile 1: Deep Violet -->
@@ -79,13 +79,13 @@
 
   <!-- Tile 2: Electric Orchid -->
   <rect x="960" y="34" width="184" height="68" rx="12" fill="#4A044E" fill-opacity="0.82" stroke="#E879F9" stroke-opacity="0.75" stroke-width="1.3" />
-  <text x="978" y="60" fill="#F5D0FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">OPEN-METEO STUB</text>
-  <text x="978" y="86" fill="#F0ABFC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="18" font-weight="800">HTTP :4010</text>
+  <text x="978" y="60" fill="#F5D0FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">DUAL TRANSPORTS</text>
+  <text x="978" y="86" fill="#F0ABFC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16" font-weight="800">PW + Fetch</text>
 
   <!-- Tile 3: Vibrant Fuchsia -->
   <rect x="762" y="114" width="184" height="68" rx="12" fill="#581C87" fill-opacity="0.75" stroke="#D946EF" stroke-opacity="0.75" stroke-width="1.3" />
-  <text x="780" y="140" fill="#FAE8FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">CONTRACT ENGINE</text>
-  <text x="780" y="166" fill="#F9A8D4" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="17" font-weight="800">TS 5.8 + Zod 4</text>
+  <text x="780" y="140" fill="#FAE8FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">OPEN-METEO STUB</text>
+  <text x="780" y="166" fill="#F9A8D4" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="17" font-weight="800">HTTP :4010</text>
 
   <!-- Tile 4: Hot Rose-Pink Spec-First Red -->
   <rect x="960" y="114" width="184" height="68" rx="12" fill="#831843" fill-opacity="0.78" stroke="#F472B6" stroke-opacity="0.85" stroke-width="1.3" />

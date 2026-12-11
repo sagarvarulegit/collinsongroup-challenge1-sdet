@@ -1,22 +1,26 @@
 {
   "name": "collinsongroup-challenge1-sdet",
   "version": "1.0.0",
-  "description": "Specification-first BDD API test suite (Cucumber + TypeScript + Zod) for the Activity Ranking API with Open-Meteo weather integration",
+  "description": "Specification-first BDD API test suite (Cucumber + TypeScript + Zod) supporting both Native Fetch and Playwright APIRequestContext transports",
   "private": true,
   "engines": {
     "node": ">=18.18.0"
   },
   "scripts": {
     "test": "cucumber-js",
+    "test:fetch": "cucumber-js -p fetch",
+    "test:playwright": "cucumber-js -p playwright",
+    "test:smoke": "cucumber-js -p smoke",
+    "test:playwright:smoke": "cucumber-js -p playwright:smoke",
     "test:location": "cucumber-js features/location_search.feature",
     "test:ranking": "cucumber-js features/activity_ranking.feature",
     "test:resilience": "cucumber-js features/error_and_resilience.feature",
-    "test:smoke": "cucumber-js --tags \"@smoke\"",
     "dry-run": "cucumber-js --dry-run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^11.3.0",
+    "@playwright/test": "~1.49.1",
     "@types/node": "^20.17.10",
     "dotenv": "^16.4.7",
     "expect": "^30.5.2",

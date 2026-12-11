@@ -6,13 +6,13 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.8-Strict_Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](./tsconfig.json)
 [![Cucumber.js](https://img.shields.io/badge/Cucumber.js_11-Gherkin_BDD-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)](./features)
+[![Playwright](https://img.shields.io/badge/Playwright-APIRequestContext-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](./src/clients/transports/playwrightTransport.ts)
+[![Native Fetch](https://img.shields.io/badge/Native_Fetch-Zero_Dep_Engine-9333EA?style=for-the-badge&logo=node.js&logoColor=white)](./src/clients/transports/fetchTransport.ts)
 [![Zod](https://img.shields.io/badge/Zod_v4-Runtime_Contracts-E11D48?style=for-the-badge&logo=zod&logoColor=white)](./src/contracts/activityApi.contract.ts)
-[![Open-Meteo](https://img.shields.io/badge/Open--Meteo-Wire_Simulator_:4010-06B6D4?style=for-the-badge)](./src/mocks/openMeteoMockServer.ts)
-[![Scenarios](https://img.shields.io/badge/BDD_Coverage-33_Scenarios-8B5CF6?style=for-the-badge)](./features)
-[![Node](https://img.shields.io/badge/Node.js-%3E%3D18.18-F59E0B?style=for-the-badge&logo=node.js&logoColor=white)](./package.json)
+[![Scenarios](https://img.shields.io/badge/BDD_Coverage-33_Scenarios-EC4899?style=for-the-badge)](./features)
 
 <p>
-  <a href="#-quick-start--live-terminal-preview"><kbd>🚀 Quick Start</kbd></a>&nbsp;&nbsp;
+  <a href="#-quick-start--dual-engine-execution"><kbd>🚀 Quick Start (Both Engines)</kbd></a>&nbsp;&nbsp;
   <a href="#-architecture--open-meteo-wire-simulator"><kbd>🏗️ Architecture</kbd></a>&nbsp;&nbsp;
   <a href="#-frontend-ux-design-decisions"><kbd>🎯 Frontend UX</kbd></a>&nbsp;&nbsp;
   <a href="#-api-contract-specification-v1"><kbd>📡 API Contract</kbd></a>&nbsp;&nbsp;
@@ -24,56 +24,73 @@
 </div>
 
 > [!IMPORTANT]
-> **Why `npm test` Fails in a Meaningful Red State (By Design):** This is a **specification-first** BDD suite written *before* the backend exists. Running `npm test` boots a real in-process **Open-Meteo HTTP Simulator** (`:4010`), fires real HTTP calls at `SUT_BASE_URL` (`http://127.0.0.1:3000`), and fails cleanly at the `Then` contract assertion with full request, upstream-stub, and schema diagnostics—ready to turn green as each endpoint is implemented.
+> **Why `npm test` Fails in a Meaningful Red State (By Design):** This is a **specification-first** BDD suite written *before* the backend exists. Running either solution (`npm run test:fetch` or `npm run test:playwright`) boots a real in-process **Open-Meteo HTTP Simulator** (`:4010`), fires real HTTP calls at `SUT_BASE_URL` (`http://127.0.0.1:3000`), and fails cleanly at the `Then` contract assertion with full request, active HTTP transport, upstream-stub, and schema diagnostics—ready to turn green as each endpoint is built.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧭 Frontend-First REST Contract</h3>
-      <p>Splits fast keystroke autocomplete (<code>GET /api/v1/locations</code>) from 7-day ranking lookups (<code>GET /api/v1/activities/rankings</code>) so UI typing never returns polymorphic payloads or burns forecast quota—with <code>locationId</code> homonym safety and <code>HTTP 300</code> ambiguity prompts.</p>
+      <h3>🔌 Two HTTP Solutions, Zero Code Duplication</h3>
+      <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (zero browser binary downloads required via <code>.npmrc</code>).</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🌦️ In-Process Open-Meteo Simulator</h3>
-      <p>Local HTTP stub on <code>:4010</code> mirroring Open-Meteo's real Geocoding, 7-Day Forecast, and Marine schemas. Supports deterministic weather profiles, <code>503</code>/<code>429</code>/timeout fault injection, and bidirectional upstream call counting.</p>
+      <h3>🧭 Frontend-First REST Contract</h3>
+      <p>Splits fast keystroke autocomplete (<code>GET /api/v1/locations</code>) from 7-day ranking lookups (<code>GET /api/v1/activities/rankings</code>) so UI typing never returns polymorphic payloads or burns forecast quota—with <code>locationId</code> homonym safety and <code>HTTP 300</code> ambiguity prompts.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🛡️ Strict Zod v4 Runtime Invariants</h3>
-      <p>Every response is validated against cross-field Zod refinements: 7 consecutive ISO dates, all 4 canonical activities per day, monotonic <code>rank: 1..4</code> descending by <code>suitabilityScore</code> (<code>0..100</code>), and weather-grounded <code>reasoning</code>.</p>
+      <h3>🌦️ In-Process Open-Meteo Simulator</h3>
+      <p>Local HTTP stub on <code>:4010</code> mirroring Open-Meteo's real Geocoding, 7-Day Forecast, and Marine schemas. Supports deterministic weather profiles, <code>503</code>/<code>429</code>/timeout fault injection, and bidirectional upstream call counting.</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🔥 Non-Obvious Edge-Case Traps</h3>
-      <p>Goes beyond happy paths to catch real defects: the <b><code>42.5°C</code> clear-sky desert heatwave trap</b> (where naive <i>"clear + dry = Outdoor #1"</i> logic fails), Open-Meteo <code>null</code> model datapoints, and punctuated towns (<code>St. John's</code>, <code>Stratford-upon-Avon</code>).</p>
+      <h3>🔥 Strict Zod v4 &amp; Non-Obvious Traps</h3>
+      <p>Enforces 7 consecutive ISO dates and monotonic <code>rank: 1..4</code> descending by <code>suitabilityScore</code> (<code>0..100</code>), while catching real defects like the <b><code>42.5°C</code> clear-sky desert heatwave trap</b> and Open-Meteo <code>null</code> model datapoints.</p>
     </td>
   </tr>
 </table>
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
-## 🚀 Quick Start & Live Terminal Preview
+## 🚀 Quick Start & Dual-Engine Execution
 
 ```bash
-npm install          # Install TypeScript, Cucumber.js, and Zod (zero browser binaries, ~4s)
-npm run typecheck    # Strict TypeScript compiler verification (tsc --noEmit)
-npm run dry-run      # Verify 100% of Gherkin steps bind cleanly with 0 undefined steps
-npm test             # Run all 33 BDD scenarios + generate HTML/JSON reports
+npm install               # Fast install (.npmrc skips 400MB Playwright browser binaries)
+npm run typecheck         # Strict TypeScript check across both Fetch & Playwright adapters
+npm run dry-run           # Verify 100% of Gherkin steps bind cleanly with 0 undefined steps
+
+# Solution A — Pure Cucumber + Native Node Fetch (zero Playwright runtime footprint)
+npm run test:fetch
+
+# Solution B — Cucumber + Playwright APIRequestContext (request.newContext())
+npm run test:playwright
 ```
+
+### ⚖️ Solution A vs. Solution B (Pluggable Transport Adapters)
+
+| Dimension | Solution A: Pure Cucumber (`npm run test:fetch`) | Solution B: Playwright + Cucumber (`npm run test:playwright`) |
+| :--- | :--- | :--- |
+| **Adapter Implementation** | [`src/clients/transports/fetchTransport.ts`](./src/clients/transports/fetchTransport.ts) | [`src/clients/transports/playwrightTransport.ts`](./src/clients/transports/playwrightTransport.ts) |
+| **Underlying HTTP Engine** | Web-standard Node `fetch` + `AbortController` | `@playwright/test` `request.newContext()` (`APIRequestContext`) |
+| **Playwright Loaded in Memory?** | **No** (lazily bypassed at runtime) | **Yes** (disposed cleanly per scenario in `After` hook) |
+| **Browser Binaries Needed?** | None | None (`.npmrc` sets `playwright_skip_browser_download=true`) |
+| **Best Fit For** | Ultra-lean microservice CI pipelines with minimal runtime footprint | Squads standardizing on Playwright across unified UI + API E2E suites |
 
 <p align="center">
   <img src="./assets/terminal-demo.svg" alt="Terminal preview of npm test showing Spec-First Red State diagnostics" width="100%" />
 </p>
 
-| Command | Target | Scenarios | What It Validates |
-| :--- | :--- | :---: | :--- |
-| `npm test` | Full BDD Suite | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Complete specification suite + `reports/cucumber-report.html` |
-| `npm run test:smoke` | `@smoke` Tag | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | Critical-path discovery, ranking contracts & `503` resilience |
-| `npm run test:location` | `location_search.feature` | ![10](https://img.shields.io/badge/10_Scenarios-06B6D4?style=flat-square) | Prefix search, homonyms, hyphens/apostrophes, diacritics & empty state |
-| `npm run test:ranking` | `activity_ranking.feature` | ![8](https://img.shields.io/badge/8_Scenarios-F59E0B?style=flat-square) | 7-day climate rankings, `42.5°C` heatwave trap & shifting fronts |
-| `npm run test:resilience` | `error_and_resilience.feature` | ![15](https://img.shields.io/badge/15_Scenarios-EC4899?style=flat-square) | Input/param boundaries, `300` ambiguity & Open-Meteo faults |
+| Command | Active Engine | Scenarios | What It Validates |
+| :--- | :---: | :---: | :--- |
+| `npm run test:fetch` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via zero-dependency Native Fetch + HTML report |
+| `npm run test:playwright` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via Playwright `APIRequestContext` + HTML report |
+| `npm run test:smoke` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Pure Cucumber) |
+| `npm run test:playwright:smoke` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Playwright + Cucumber) |
+| `npm run test:location` | Default / Env | ![10](https://img.shields.io/badge/10_Scenarios-06B6D4?style=flat-square) | Prefix search, homonyms, hyphens/apostrophes, diacritics & empty state |
+| `npm run test:ranking` | Default / Env | ![8](https://img.shields.io/badge/8_Scenarios-F59E0B?style=flat-square) | 7-day climate rankings, `42.5°C` heatwave trap & shifting fronts |
+| `npm run test:resilience` | Default / Env | ![15](https://img.shields.io/badge/15_Scenarios-EC4899?style=flat-square) | Input/param boundaries, `300` ambiguity & Open-Meteo faults |
 
 > [!TIP]
-> **Inspecting Rich HTML Traces:** Every run writes `reports/cucumber-report.html` with expandable JSON trace attachments (attempted HTTP URL, active Open-Meteo simulator profile, and recorded upstream calls). Point at a live service anytime with `SUT_BASE_URL=http://127.0.0.1:3000 npm test`.
+> **Cross-Platform Profile & Env Switching:** Profiles (`-p fetch` / `-p playwright`) work identically on **Windows PowerShell, Windows CMD, macOS, and Linux** without extra shell wrappers. You can also set `HTTP_TRANSPORT=playwright` and `SUT_BASE_URL=http://127.0.0.1:3000` in `.env`!
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
@@ -84,7 +101,7 @@ Hitting live `open-meteo.com` endpoints in automated tests makes assertions non-
 Cucumber `BeforeAll` hooks boot a zero-dependency **Open-Meteo HTTP Simulator** ([`src/mocks/openMeteoMockServer.ts`](./src/mocks/openMeteoMockServer.ts)) on `http://127.0.0.1:4010`:
 
 <p align="center">
-  <img src="./assets/architecture-diagram.svg" alt="4-Stage BDD Harness and Open-Meteo Simulator Architecture" width="100%" />
+  <img src="./assets/architecture-diagram.svg" alt="4-Stage BDD Harness, Pluggable HTTP Transports, and Open-Meteo Simulator Architecture" width="100%" />
 </p>
 
 - 🔍 **Bidirectional Call Spying:** Happy-path ranking tests assert that the SUT genuinely queried Open-Meteo `/v1/forecast` near the resolved city's coordinates (preventing a hardcoded fake SUT from passing), while `400 INVALID_QUERY` tests assert **zero** upstream calls were wasted.
@@ -97,7 +114,7 @@ Cucumber `BeforeAll` hooks boot a zero-dependency **Open-Meteo HTTP Simulator** 
 Although we are testing an API rather than a browser UI, every contract boundary was designed around real travel frontend user journeys:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#E0F2FE', 'primaryTextColor': '#0F172A', 'primaryBorderColor': '#0284C7', 'lineColor': '#6366F1', 'secondaryColor': '#DCFCE7', 'tertiaryColor': '#FEF3C7', 'actorBkg': '#EEF2FF', 'actorBorder': '#4F46E5', 'actorTextColor': '#1E1B4B', 'noteBkgColor': '#FDF4FF', 'noteBorderColor': '#C026D3', 'noteTextColor': '#4A044E'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F3E8FF', 'primaryTextColor': '#1E103D', 'primaryBorderColor': '#9333EA', 'lineColor': '#DB2777', 'secondaryColor': '#FCE7F3', 'tertiaryColor': '#FDF4FF', 'actorBkg': '#FAF5FF', 'actorBorder': '#7E22CE', 'actorTextColor': '#2E1065', 'noteBkgColor': '#FDF2F8', 'noteBorderColor': '#EC4899', 'noteTextColor': '#831843'}}}%%
 sequenceDiagram
   actor User as Traveller
   participant UI as Frontend Search UI
@@ -322,28 +339,34 @@ All schemas and cross-field refinements live in [`src/contracts/activityApi.cont
 ```text
 collinsongroup-challenge1-sdet/
 ├── 🎨 assets/
-│   ├── banner.svg                      # Multi-color aurora hero banner & 4 activity cards
-│   ├── terminal-demo.svg               # Animated macOS CLI preview of Spec-First Red diagnostics
-│   ├── architecture-diagram.svg        # Color-coded 4-stage BDD & Open-Meteo simulator diagram
-│   ├── weather-cards.svg               # 5-regime meteorological showcase (incl. 42.5°C heatwave trap)
-│   └── divider.svg                     # Full-spectrum gradient section divider
+│   ├── banner.svg                        # Purple-Pink hero banner & 4 activity cards
+│   ├── terminal-demo.svg                 # Animated macOS CLI preview of Spec-First Red diagnostics
+│   ├── architecture-diagram.svg          # Purple-Pink 4-stage BDD & dual-transport diagram
+│   ├── weather-cards.svg                 # 5-regime meteorological showcase (incl. 42.5°C heatwave trap)
+│   └── divider.svg                       # Full-spectrum gradient section divider
 ├── 🥒 features/
-│   ├── location_search.feature         # 10 scenarios — typeahead, homonyms, punctuation & diacritics
-│   ├── activity_ranking.feature        #  8 scenarios — 7-day rankings, heatwave trap & shifting fronts
-│   └── error_and_resilience.feature    # 15 scenarios — param boundaries, 300 ambiguity & upstream faults
+│   ├── location_search.feature           # 10 scenarios — typeahead, homonyms, punctuation & diacritics
+│   ├── activity_ranking.feature          #  8 scenarios — 7-day rankings, heatwave trap & shifting fronts
+│   └── error_and_resilience.feature      # 15 scenarios — param boundaries, 300 ambiguity & upstream faults
 ├── ⚙️ src/
-│   ├── clients/activityApiClient.ts    # Typed HTTP client with 4s SLA & spec-first red diagnostics
-│   ├── config/env.ts                   # Environment configuration (SUT_BASE_URL, stub port, timeouts)
+│   ├── clients/
+│   │   ├── activityApiClient.ts          # Unified client delegating to active HttpTransport adapter
+│   │   └── transports/
+│   │       ├── httpTransport.ts          # Pluggable transport Strategy interface
+│   │       ├── fetchTransport.ts         # Solution A — Pure Cucumber + Native Node Fetch
+│   │       └── playwrightTransport.ts    # Solution B — Cucumber + Playwright APIRequestContext
+│   ├── config/env.ts                     # Environment configuration (SUT_BASE_URL, HTTP_TRANSPORT, SLA)
 │   ├── contracts/activityApi.contract.ts # Zod v4 schemas & cross-field ranking/date invariants
 │   ├── mocks/
-│   │   ├── openMeteoMockServer.ts      # In-process Open-Meteo Geocoding, Forecast & Marine simulator
-│   │   └── fixtures/                   # Schema-accurate location catalog & 7-day weather profiles
+│   │   ├── openMeteoMockServer.ts        # In-process Open-Meteo Geocoding, Forecast & Marine simulator
+│   │   └── fixtures/                     # Schema-accurate location catalog & 7-day weather profiles
 │   └── support/
-│       ├── world.ts                    # Custom Cucumber World & contract assertion helpers
-│       ├── hooks.ts                    # Simulator lifecycle & JSON trace report attachments
-│       └── steps/                      # Declarative TypeScript step definitions
+│       ├── world.ts                      # Custom Cucumber World & contract assertion helpers
+│       ├── hooks.ts                      # Simulator & Playwright context lifecycle + JSON trace attachments
+│       └── steps/                        # Declarative TypeScript step definitions
 ├── .env.example
-├── cucumber.js
+├── .npmrc                                # Skips unnecessary 400MB Playwright browser downloads
+├── cucumber.js                           # Profiles: default, fetch, playwright, smoke, playwright:smoke
 ├── package.json
 └── tsconfig.json
 ```
@@ -352,6 +375,7 @@ collinsongroup-challenge1-sdet/
 
 ## ⚖️ Assumptions, Trade-offs & Omissions
 
+- 🔌 **Dual-Transport Strategy Pattern vs. Duplicate Folders:** Rather than duplicating `.feature` files and step definitions across two separate projects, isolating `NativeFetchTransport` and `PlaywrightApiTransport` behind `HttpTransport` delivers **both** requested stacks (`Cucumber-only` and `Playwright + Cucumber`) with 100% DRY scenarios, contracts, and upstream mocks.
 - 🌊 **Marine Context for Surfing:** Atmospheric data alone cannot distinguish a coastal surf break from a warm, breezy inland city (or flat `0.3m` Gulf water). We assume the SUT pairs Open-Meteo's Forecast API with Open-Meteo's free keyless Marine API (`daily.wave_height_max`) or scores non-coastal coordinates as unsuitable for surfing.
 - 📏 **Behavioural Invariants Over Arbitrary Formula Weights:** Tests assert valid score bounds (`0..100`), monotonic daily ranking (`rank 1..4`), suitability bands, relative ordering between activities, and weather-grounded `reasoning` keywords—avoiding brittle magic-number assertions (`score === 93.4`) before Product/Engineering calibrate exact weights.
 - ⚡ **Offline Determinism vs. Upstream Schema Drift:** Running 100% locally against the in-process HTTP simulator guarantees sub-second, zero-flake CI feedback. In production, we would pair this suite with a scheduled lightweight contract probe against live `open-meteo.com` to detect upstream schema changes early.

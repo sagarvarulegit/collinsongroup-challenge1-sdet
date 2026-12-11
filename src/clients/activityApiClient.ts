@@ -1,15 +1,12 @@
-export interface ApiCallResult<T = unknown> {
-  readonly method: 'GET';
-  readonly url: string;
-  readonly reachable: boolean;
-  readonly timedOut: boolean;
-  readonly status: number | null;
-  readonly headers: Record<string, string>;
-  readonly rawBody: string;
-  readonly jsonBody: T | null;
-  readonly durationMs: number;
-  readonly transportError?: string;
-}
+import { NativeFetchTransport } from './transports/fetchTransport';
+import {
+  ApiCallResult,
+  HttpTransport,
+  HttpTransportName,
+} from './transports/httpTransport';
+import type { PlaywrightApiTransport as PlaywrightApiTransportType } from './transports/playwrightTransport';
+
+export type { ApiCallResult, HttpTransport, HttpTransportName };
 
 export interface RankingQueryOptions {
   readonly city?: string;
@@ -17,11 +14,35 @@ export interface RankingQueryOptions {
   readonly locationId?: number | string;
 }
 
+export function createHttpTransport(mode: HttpTransportName): HttpTransport {
+  if (mode === 'playwright') {
+    // Lazily loaded so the pure Cucumber ('fetch') profile runs with zero Playwright runtime footprint
+    const { PlaywrightApiTransport } = require('./transports/playwrightTransport') as {
+      PlaywrightApiTransport: new () => PlaywrightApiTransportType;
+    };
+    return new PlaywrightApiTransport();
+  }
+  return new NativeFetchTransport();
+}
+
 export class ActivityApiClient {
+  private readonly transport: HttpTransport;
+
   constructor(
     private readonly baseUrl: string,
-    private readonly timeoutMs: number
-  ) {}
+    private readonly timeoutMs: number,
+    transportMode: HttpTransportName = 'fetch'
+  ) {
+    this.transport = createHttpTransport(transportMode);
+  }
+
+  public get transportName(): HttpTransportName {
+    return this.transport.name;
+  }
+
+  public get transportDisplayName(): string {
+    return this.transport.displayName;
+  }
 
   public async searchLocations(params: {
     q?: string;
@@ -34,7 +55,7 @@ export class ActivityApiClient {
     if (params.limit !== undefined) {
       url.searchParams.set('limit', String(params.limit));
     }
-    return this.executeGet(url.toString());
+    return this.transport.get(url.toString(), this.timeoutMs);
   }
 
   public async getActivityRankings(
@@ -50,83 +71,10 @@ export class ActivityApiClient {
     if (options.locationId !== undefined) {
       url.searchParams.set('locationId', String(options.locationId));
     }
-    return this.executeGet(url.toString());
+    return this.transport.get(url.toString(), this.timeoutMs);
   }
 
-  private async executeGet(requestUrl: string): Promise<ApiCallResult> {
-    const startedAt = performance.now();
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
-
-    try {
-      const response = await fetch(requestUrl, {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-        },
-        signal: controller.signal,
-      });
-
-      const durationMs = Math.round(performance.now() - startedAt);
-      const rawBody = await response.text();
-      const headers: Record<string, string> = {};
-      response.headers.forEach((val, key) => {
-        headers[key.toLowerCase()] = val;
-      });
-
-      let jsonBody: unknown = null;
-      if (rawBody.trim().length > 0) {
-        try {
-          jsonBody = JSON.parse(rawBody);
-        } catch {
-          jsonBody = null;
-        }
-      }
-
-      return {
-        method: 'GET',
-        url: requestUrl,
-        reachable: true,
-        timedOut: false,
-        status: response.status,
-        headers,
-        rawBody,
-        jsonBody,
-        durationMs,
-      };
-    } catch (err: unknown) {
-      const durationMs = Math.round(performance.now() - startedAt);
-      const isAbort =
-        err instanceof Error &&
-        (err.name === 'AbortError' || err.message.toLowerCase().includes('aborted'));
-      const causeCode =
-        err instanceof Error &&
-        typeof (err as Error & { cause?: { code?: string } }).cause?.code === 'string'
-          ? (err as Error & { cause: { code: string } }).cause.code
-          : undefined;
-      const message =
-        err instanceof Error
-          ? causeCode
-            ? `${err.message} (${causeCode})`
-            : err.message
-          : String(err);
-
-      return {
-        method: 'GET',
-        url: requestUrl,
-        reachable: false,
-        timedOut: isAbort,
-        status: null,
-        headers: {},
-        rawBody: '',
-        jsonBody: null,
-        durationMs,
-        transportError: isAbort
-          ? `Client request exceeded ${this.timeoutMs}ms timeout SLA`
-          : message,
-      };
-    } finally {
-      clearTimeout(timer);
-    }
+  public async dispose(): Promise<void> {
+    await this.transport.dispose();
   }
 }

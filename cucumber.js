@@ -17,8 +17,27 @@ module.exports = {
   default: {
     ...common,
   },
+  fetch: {
+    ...common,
+    worldParameters: {
+      httpTransport: 'fetch',
+    },
+  },
+  playwright: {
+    ...common,
+    worldParameters: {
+      httpTransport: 'playwright',
+    },
+  },
   smoke: {
     ...common,
     tags: '@smoke',
+  },
+  'playwright:smoke': {
+    ...common,
+    tags: '@smoke',
+    worldParameters: {
+      httpTransport: 'playwright',
+    },
   },
 };

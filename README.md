@@ -4,6 +4,8 @@
 
 <br />
 
+[![CI Pipeline](https://github.com/sagarvarulegit/collinsongroup-challenge1-sdet/actions/workflows/ci.yml/badge.svg)](https://github.com/sagarvarulegit/collinsongroup-challenge1-sdet/actions/workflows/ci.yml)
+
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.8-Strict_Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](./tsconfig.json)
 [![Cucumber.js](https://img.shields.io/badge/Cucumber.js_11-Gherkin_BDD-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)](./features)
 [![Playwright](https://img.shields.io/badge/Playwright-APIRequestContext-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](./src/clients/transports/playwrightTransport.ts)
@@ -26,7 +28,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Why `npm test` Fails in a Meaningful Red State (By Design):** This is a **specification-first** BDD suite written *before* the backend exists. Running either solution (`npm run test:fetch` or `npm run test:playwright`) boots a real in-process **Open-Meteo HTTP Simulator** (`:4010`), fires real HTTP calls at `SUT_BASE_URL` (`http://127.0.0.1:3000`), and fails cleanly at the `Then` contract assertion with full request, active HTTP transport, upstream-stub, and schema diagnostics—ready to turn green as each endpoint is built.
+> **Why `npm test` Fails in a Meaningful Red State (By Design):** This is a **specification-first** BDD suite written *before* the backend exists. Running either solution (`npm run test:fetch` or `npm run test:playwright`) boots a real in-process **Open-Meteo HTTP Simulator** (`:4010`), fires real HTTP calls at `SUT_BASE_URL` (`http://127.0.0.1:3000`), and fails cleanly at the `Then` contract assertion with full request, active HTTP transport, upstream-stub, and schema diagnostics—while `npm run test:harness` and `npm run ci:verify` pass **100% green** to prove the mock server, Zod schemas, and both transports work out of the box.
 
 <table>
   <tr>
@@ -35,8 +37,8 @@
       <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (zero browser binary downloads required via <code>.npmrc</code>).</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🤖 AI-Agent-Compatible Framework</h3>
-      <p>Ships with a root <a href="./AGENTS.md"><code>AGENTS.md</code></a> guardrail guide plus modular <a href="./.agents"><code>.agents/</code></a> personas and <code>SKILL.md</code> playbooks—allowing any coding agent (Cursor, Claude Code, Codex, Gemini CLI, Copilot) to extend specs or implement the backend SUT safely.</p>
+      <h3>🤖 AI-Agent-Compatible &amp; CI-Verified</h3>
+      <p>Ships with <a href="./AGENTS.md"><code>AGENTS.md</code></a> + modular <a href="./.agents"><code>.agents/</code></a> skills, deterministic <code>package-lock.json</code> / <code>.nvmrc</code>, and a green <code>npm run test:harness</code> self-test suite validating Zod v4 contracts and the <code>:4010</code> wire simulator.</p>
     </td>
   </tr>
   <tr>
@@ -56,14 +58,14 @@
 ## 🚀 Quick Start & Dual-Engine Execution
 
 ```bash
-npm install               # Fast install (.npmrc skips 400MB Playwright browser binaries)
-npm run typecheck         # Strict TypeScript check across both Fetch & Playwright adapters
-npm run dry-run           # Verify 100% of Gherkin steps bind cleanly with 0 undefined steps
+npm ci                    # Deterministic install (.npmrc skips 400MB Playwright browser binaries)
+npm run test:harness      # GREEN: Unit self-tests for Zod v4 schemas, :4010 Open-Meteo stub & both transports
+npm run ci:verify         # GREEN: Full CI gate (typecheck + dry-run + harness tests + dual red-state audit)
 
-# Solution A — Pure Cucumber + Native Node Fetch (zero Playwright runtime footprint)
+# Solution A — Pure Cucumber + Native Node Fetch (Spec-First Red against absent :3000 SUT)
 npm run test:fetch
 
-# Solution B — Cucumber + Playwright APIRequestContext (request.newContext())
+# Solution B — Cucumber + Playwright APIRequestContext (Spec-First Red against absent :3000 SUT)
 npm run test:playwright
 ```
 
@@ -81,8 +83,10 @@ npm run test:playwright
   <img src="./assets/terminal-demo.svg" alt="Terminal preview of npm test showing Spec-First Red State diagnostics" width="100%" />
 </p>
 
-| Command | Active Engine | Scenarios | What It Validates |
+| Command | Active Engine | Scenarios / Checks | What It Validates |
 | :--- | :---: | :---: | :--- |
+| `npm run test:harness` | Both (`fetch` + `playwright`) | ![Green](https://img.shields.io/badge/8_Unit_Checks-10B981?style=flat-square) | **Exits 0:** Validates Zod v4 invariants, `:4010` stub, faults & both HTTP adapters |
+| `npm run ci:verify` | Full CI Pipeline | ![Green](https://img.shields.io/badge/CI_Gate-10B981?style=flat-square) | **Exits 0:** `typecheck` + `dry-run` + `test:harness` + dual Spec-First Red audit |
 | `npm run test:fetch` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via zero-dependency Native Fetch + HTML report |
 | `npm run test:playwright` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via Playwright `APIRequestContext` + HTML report |
 | `npm run test:smoke` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Pure Cucumber) |
@@ -102,7 +106,7 @@ This repository follows the open **`AGENTS.md` + `.agents/skills/*/SKILL.md`** s
 
 | Artifact | Path | Purpose for Coding Agents |
 | :--- | :--- | :--- |
-| 🛡️ **Root Guardrails** | [`AGENTS.md`](./AGENTS.md) | Protects the intentional Spec-First Red State, mandates `typecheck` + `dry-run` + dual-engine gates, and routes tasks. |
+| 🛡️ **Root Guardrails** | [`AGENTS.md`](./AGENTS.md) | Protects the intentional Spec-First Red State, mandates `npm run ci:verify`, and routes tasks. |
 | 🥒 **Spec Architect Persona** | [`.agents/agents/bdd-spec-architect.md`](./.agents/agents/bdd-spec-architect.md) | Translates product/UX stories into declarative `Rule:` blocks and behavioural Gherkin invariants. |
 | ⚡ **Contract & Chaos Persona** | [`.agents/agents/contract-and-chaos-engineer.md`](./.agents/agents/contract-and-chaos-engineer.md) | Maintains Zod v4 `.superRefine()` schemas, Fetch/Playwright transport parity, and `:4010` fault hygiene. |
 | 🏗️ **SUT Builder Persona** | [`.agents/agents/sut-implementation-agent.md`](./.agents/agents/sut-implementation-agent.md) | Complete Red-to-Green blueprint enabling a backend coding agent to build the `:3000` microservice against `:4010`. |
@@ -387,6 +391,9 @@ collinsongroup-challenge1-sdet/
 │   ├── mocks/
 │   │   ├── openMeteoMockServer.ts        # In-process Open-Meteo Geocoding, Forecast & Marine simulator
 │   │   └── fixtures/                     # Schema-accurate location catalog & 7-day weather profiles
+│   ├── selftest/
+│   │   ├── harness.selftest.ts           # Green unit self-tests for schemas, :4010 stub & both transports
+│   │   └── verifySpecFirstRed.ts         # CI gate verifying clean Spec-First Red diagnostics & HTML reports
 │   └── support/
 │       ├── world.ts                      # Custom Cucumber World & contract assertion helpers
 │       ├── hooks.ts                      # Simulator & Playwright context lifecycle + JSON trace attachments
@@ -394,7 +401,9 @@ collinsongroup-challenge1-sdet/
 ├── AGENTS.md                             # Root AI coding agent operational manual & guardrails
 ├── .env.example
 ├── .npmrc                                # Skips unnecessary 400MB Playwright browser downloads
+├── .nvmrc                                # Pins Node.js 20 LTS for reproducible local & CI runs
 ├── cucumber.js                           # Profiles: default, fetch, playwright, smoke, playwright:smoke
+├── package-lock.json                     # Deterministic dependency lockfile for npm ci
 ├── package.json
 └── tsconfig.json
 ```
@@ -404,6 +413,7 @@ collinsongroup-challenge1-sdet/
 ## ⚖️ Assumptions, Trade-offs & Omissions
 
 - 🔌 **Dual-Transport Strategy Pattern vs. Duplicate Folders:** Rather than duplicating `.feature` files and step definitions across two separate projects, isolating `NativeFetchTransport` and `PlaywrightApiTransport` behind `HttpTransport` delivers **both** requested stacks (`Cucumber-only` and `Playwright + Cucumber`) with 100% DRY scenarios, contracts, and upstream mocks.
+- 🧪 **Testing the Test Harness (`npm run test:harness` & `npm run ci:verify`):** Because all 33 Gherkin scenarios intentionally fail against the absent `:3000` SUT, we pair them with a green `node:test` harness suite (`src/selftest/`) so reviewers and CI pipelines get immediate green proof that our Zod v4 `.superRefine()` invariants, `:4010` Open-Meteo fault simulator, and both HTTP transports execute accurately.
 - 🌊 **Marine Context for Surfing:** Atmospheric data alone cannot distinguish a coastal surf break from a warm, breezy inland city (or flat `0.3m` Gulf water). We assume the SUT pairs Open-Meteo's Forecast API with Open-Meteo's free keyless Marine API (`daily.wave_height_max`) or scores non-coastal coordinates as unsuitable for surfing.
 - 📏 **Behavioural Invariants Over Arbitrary Formula Weights:** Tests assert valid score bounds (`0..100`), monotonic daily ranking (`rank 1..4`), suitability bands, relative ordering between activities, and weather-grounded `reasoning` keywords—avoiding brittle magic-number assertions (`score === 93.4`) before Product/Engineering calibrate exact weights.
 - ⚡ **Offline Determinism vs. Upstream Schema Drift:** Running 100% locally against the in-process HTTP simulator guarantees sub-second, zero-flake CI feedback. In production, we would pair this suite with a scheduled lightweight contract probe against live `open-meteo.com` to detect upstream schema changes early.

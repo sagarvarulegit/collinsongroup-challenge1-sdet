@@ -15,6 +15,9 @@
     "test:location": "cucumber-js features/location_search.feature",
     "test:ranking": "cucumber-js features/activity_ranking.feature",
     "test:resilience": "cucumber-js features/error_and_resilience.feature",
+    "test:harness": "node --test -r ts-node/register src/selftest/harness.selftest.ts",
+    "ci:verify-red": "ts-node src/selftest/verifySpecFirstRed.ts",
+    "ci:verify": "npm run typecheck && npm run dry-run && npm run test:harness && npm run ci:verify-red",
     "dry-run": "cucumber-js --dry-run",
     "typecheck": "tsc --noEmit"
   },

@@ -16,23 +16,20 @@ Read this file first before modifying features, TypeScript contracts, HTTP trans
 
 ## 2. Mandatory Verification Loop (Run Before Finishing Any Task)
 
-Every change to `.feature` files, step definitions, schemas, transports, or fixtures must pass these static and binding gates:
+Every change to `.feature` files, step definitions, schemas, transports, or fixtures must pass our one-command CI verification pipeline (`npm run ci:verify`), which runs all four gates in order:
 
 ```bash
-# 1. Strict TypeScript compilation across all schemas, steps, mocks, and both HTTP transports
-npm run typecheck
+# Single-command full CI gate (exits 0 when harness is healthy and Spec-First Red State is intact):
+npm run ci:verify
 
-# 2. Verify 100% of Gherkin steps bind cleanly with 0 undefined or ambiguous step definitions
-npm run dry-run
-
-# 3. Verify runtime execution on Solution A (Pure Cucumber + Native Node Fetch)
-npm run test:smoke
-
-# 4. Verify runtime execution on Solution B (Cucumber + Playwright APIRequestContext)
-npm run test:playwright:smoke
+# Individual gates executed by ci:verify:
+npm run typecheck      # Strict TS + noUnusedLocals + noUnusedParameters
+npm run dry-run        # 100% Gherkin step binding check (33 scenarios / 181 steps)
+npm run test:harness   # Green unit self-tests for Zod v4 contracts, :4010 simulator & both transports
+npm run ci:verify-red  # Asserts clean [SPEC-FIRST RED STATE] + HTML/JSON report output on Fetch & Playwright
 ```
 
-If a candidate SUT is running on `SUT_BASE_URL`, run the full 33-scenario regression across **both** HTTP engines:
+If a candidate SUT is running on `SUT_BASE_URL`, run the full 33-scenario green contract regression across **both** HTTP engines:
 
 ```bash
 npm run test:fetch
@@ -90,4 +87,5 @@ Load only the skill or agent file matching your active task to keep context focu
 - `src/clients/transports/` — `httpTransport.ts`, `fetchTransport.ts`, `playwrightTransport.ts`
 - `src/mocks/openMeteoMockServer.ts` — In-process Open-Meteo HTTP simulator & request spy (`:4010`)
 - `src/mocks/fixtures/` — `geocodingFixtures.ts` (13 curated global/homonym locations) & `weatherFixtures.ts` (7 meteorological/marine profiles)
+- `src/selftest/` — `harness.selftest.ts` (unit tests for contracts/mocks/transports) & `verifySpecFirstRed.ts` (CI red-state verifier)
 - `src/support/` — `world.ts` (`ActivityTestWorld`), `hooks.ts` (simulator lifecycle + JSON trace attachments + transport disposal), `steps/*.ts`

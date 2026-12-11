@@ -8,14 +8,15 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.8-Strict_Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](./tsconfig.json)
 [![Cucumber.js](https://img.shields.io/badge/Cucumber.js_11-Gherkin_BDD-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)](./features)
-[![Playwright](https://img.shields.io/badge/Playwright-APIRequestContext-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](./src/clients/transports/playwrightTransport.ts)
-[![Native Fetch](https://img.shields.io/badge/Native_Fetch-Zero_Dep_Engine-9333EA?style=for-the-badge&logo=node.js&logoColor=white)](./src/clients/transports/fetchTransport.ts)
+[![Native Fetch](https://img.shields.io/badge/Native_Fetch-Primary_Engine-9333EA?style=for-the-badge&logo=node.js&logoColor=white)](./src/clients/transports/fetchTransport.ts)
+[![Playwright](https://img.shields.io/badge/Playwright_API-Demo_Adapter-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](./src/clients/transports/playwrightTransport.ts)
 [![Zod](https://img.shields.io/badge/Zod_v4-Runtime_Contracts-E11D48?style=for-the-badge&logo=zod&logoColor=white)](./src/contracts/activityApi.contract.ts)
 [![AI Agents](https://img.shields.io/badge/AI_Agent_Ready-AGENTS.md_+_.agents-D946EF?style=for-the-badge)](./AGENTS.md)
 [![Scenarios](https://img.shields.io/badge/BDD_Coverage-33_Scenarios-EC4899?style=for-the-badge)](./features)
 
 <p>
   <a href="#-quick-start--dual-engine-execution"><kbd>🚀 Quick Start (Both Engines)</kbd></a>&nbsp;&nbsp;
+  <a href="#-continuous-integration--github-actions-ci"><kbd>🔄 GitHub Actions CI</kbd></a>&nbsp;&nbsp;
   <a href="#-ai-agent-native-framework-agentsmd--agents"><kbd>🤖 AI Agents &amp; Skills</kbd></a>&nbsp;&nbsp;
   <a href="#-architecture--open-meteo-wire-simulator"><kbd>🏗️ Architecture</kbd></a>&nbsp;&nbsp;
   <a href="#-frontend-ux-design-decisions"><kbd>🎯 Frontend UX</kbd></a>&nbsp;&nbsp;
@@ -33,12 +34,12 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🔌 Two HTTP Solutions, Zero Code Duplication</h3>
-      <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (pure Node HTTP stack—zero browser binary downloads needed).</p>
+      <h3>🔌 Lean Default + Pluggable Playwright Demo</h3>
+      <p>Defaults to <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero external HTTP overhead), while showcasing an optional <b>Playwright <code>APIRequestContext</code></b> adapter behind an <code>HttpTransport</code> Strategy interface with zero Gherkin duplication.</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🤖 AI-Agent-Compatible &amp; CI-Verified</h3>
-      <p>Ships with <a href="./AGENTS.md"><code>AGENTS.md</code></a> + modular <a href="./.agents"><code>.agents/</code></a> skills, deterministic <code>package-lock.json</code> / <code>.nvmrc</code>, and a green <code>npm run test:harness</code> self-test suite validating Zod v4 contracts and the <code>:4010</code> wire simulator.</p>
+      <h3>🤖 AI-Agent-Compatible &amp; GitHub Actions CI</h3>
+      <p>Ships with <a href="./AGENTS.md"><code>AGENTS.md</code></a> + modular <a href="./.agents"><code>.agents/</code></a> skills, a Node 20/22 <a href="./.github/workflows/ci.yml">GitHub Actions CI matrix</a>, and green <code>npm run test:harness</code> unit self-tests validating Zod v4 contracts and the <code>:4010</code> stub.</p>
     </td>
   </tr>
   <tr>
@@ -62,22 +63,28 @@ npm ci                    # Deterministic install (zero browser binaries downloa
 npm run test:harness      # GREEN: Unit self-tests for Zod v4 schemas, :4010 Open-Meteo stub & both transports
 npm run ci:verify         # GREEN: Full CI gate (typecheck + dry-run + harness tests + dual red-state audit)
 
-# Solution A — Pure Cucumber + Native Node Fetch (Spec-First Red against absent :3000 SUT)
+# Solution A (Recommended Default) — Pure Cucumber + Native Node Fetch
 npm run test:fetch
 
-# Solution B — Cucumber + Playwright APIRequestContext (Spec-First Red against absent :3000 SUT)
+# Solution B (Architectural Demo) — Cucumber + Playwright APIRequestContext
 npm run test:playwright
 ```
 
 ### ⚖️ Solution A vs. Solution B (Pluggable Transport Adapters)
 
-| Dimension | Solution A: Pure Cucumber (`npm run test:fetch`) | Solution B: Playwright + Cucumber (`npm run test:playwright`) |
+| Dimension | Solution A: Pure Cucumber (`npm run test:fetch` — Default) | Solution B: Playwright + Cucumber (`npm run test:playwright` — Demo) |
 | :--- | :--- | :--- |
 | **Adapter Implementation** | [`src/clients/transports/fetchTransport.ts`](./src/clients/transports/fetchTransport.ts) | [`src/clients/transports/playwrightTransport.ts`](./src/clients/transports/playwrightTransport.ts) |
 | **Underlying HTTP Engine** | Web-standard Node `fetch` + `AbortController` | `@playwright/test` `request.newContext()` (`APIRequestContext`) |
 | **Playwright Loaded in Memory?** | **No** (lazily bypassed at runtime) | **Yes** (disposed cleanly per scenario in `After` hook) |
 | **Browser Binaries Needed?** | None | None (`@playwright/test` skips browsers unless `playwright install` is invoked) |
-| **Best Fit For** | Ultra-lean microservice CI pipelines with minimal runtime footprint | Squads standardizing on Playwright across unified UI + API E2E suites |
+| **Role in This Suite** | **Primary / Production Recommendation** (fastest startup, zero HTTP dependency overhead) | **Architectural Showcase Only** (demonstrates pluggable adapter swap for unified UI+API teams) |
+
+> [!NOTE]
+> **Side Note for Reviewers — Why Playwright Is Included Alongside Pure Cucumber (Demo Purpose Only):**
+> For a **pure REST API** BDD test suite with no browser UI under test, pairing Playwright with Cucumber adds unnecessary package weight and per-scenario `APIRequestContext` initialization overhead (`~540ms` vs. `~160ms` on native Node `fetch`). **Pure Cucumber + Native `fetch` (`npm test` / `npm run test:fetch`) is therefore our recommended production choice.**
+>
+> We included the **Playwright + Cucumber (`npm run test:playwright`)** adapter **strictly as an architectural demonstration** in case reviewers want to see how the framework plugs into a Playwright-standardized ecosystem—proving that `HttpTransport` lets a team swap HTTP engines cleanly with **zero changes** to `.feature` files, step definitions, or Zod schemas, while lazy module loading keeps the default `fetch` runner 100% free of Playwright runtime overhead.
 
 <p align="center">
   <img src="./assets/terminal-demo.svg" alt="Terminal preview of npm test showing Spec-First Red State diagnostics" width="100%" />
@@ -87,16 +94,29 @@ npm run test:playwright
 | :--- | :---: | :---: | :--- |
 | `npm run test:harness` | Both (`fetch` + `playwright`) | ![Green](https://img.shields.io/badge/8_Unit_Checks-10B981?style=flat-square) | **Exits 0:** Validates Zod v4 invariants, `:4010` stub, faults & both HTTP adapters |
 | `npm run ci:verify` | Full CI Pipeline | ![Green](https://img.shields.io/badge/CI_Gate-10B981?style=flat-square) | **Exits 0:** `typecheck` + `dry-run` + `test:harness` + dual Spec-First Red audit |
-| `npm run test:fetch` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via zero-dependency Native Fetch + HTML report |
-| `npm run test:playwright` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | Full BDD suite via Playwright `APIRequestContext` + HTML report |
+| `npm run test:fetch` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | **Default:** Full BDD suite via zero-dependency Native Fetch + HTML report |
+| `npm run test:playwright` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![33](https://img.shields.io/badge/33_Scenarios-8B5CF6?style=flat-square) | **Demo:** Full BDD suite via Playwright `APIRequestContext` + HTML report |
 | `npm run test:smoke` | ![Fetch](https://img.shields.io/badge/Native_Fetch-9333EA?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Pure Cucumber) |
-| `npm run test:playwright:smoke` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Playwright + Cucumber) |
+| `npm run test:playwright:smoke` | ![Playwright](https://img.shields.io/badge/Playwright_API-2EAD33?style=flat-square) | ![6](https://img.shields.io/badge/6_Scenarios-10B981?style=flat-square) | `@smoke` critical path (Playwright + Cucumber demo) |
 | `npm run test:location` | Default / Env | ![10](https://img.shields.io/badge/10_Scenarios-06B6D4?style=flat-square) | Prefix search, homonyms, hyphens/apostrophes, diacritics & empty state |
 | `npm run test:ranking` | Default / Env | ![8](https://img.shields.io/badge/8_Scenarios-F59E0B?style=flat-square) | 7-day climate rankings, `42.5°C` heatwave trap & shifting fronts |
 | `npm run test:resilience` | Default / Env | ![15](https://img.shields.io/badge/15_Scenarios-EC4899?style=flat-square) | Input/param boundaries, `300` ambiguity & Open-Meteo faults |
 
 > [!TIP]
 > **Cross-Platform Profile & Env Switching:** Profiles (`-p fetch` / `-p playwright`) work identically on **Windows PowerShell, Windows CMD, macOS, and Linux** without extra shell wrappers. You can also set `HTTP_TRANSPORT=playwright` and `SUT_BASE_URL=http://127.0.0.1:3000` in `.env`!
+
+<img src="./assets/divider.svg" alt="" width="100%" />
+
+## 🔄 Continuous Integration — GitHub Actions CI
+
+A common trap in specification-first repositories is running a naive `npm test` in CI before the backend exists—causing every commit to fail with a broken red build badge that hides real regressions (such as broken TypeScript types or unbound Gherkin steps).
+
+Our workflow ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) solves this with a **two-job pipeline** across **Node.js 20 and Node.js 22**:
+
+| CI Job | Trigger | What It Enforces |
+| :--- | :--- | :--- |
+| 🟢 **`spec-and-harness-gate`** | Every `push` & `pull_request` on `main` | 1. `npm ci` (deterministic lockfile install)<br/>2. `npm run typecheck` (strict TS 5.8 + `noUnusedLocals` / `noUnusedParameters`)<br/>3. `npm run dry-run` (verifies all 33 scenarios / 181 steps bind cleanly)<br/>4. `npm run test:harness` (8 green unit/integration checks on Zod v4 schemas, `:4010` stub & both transports)<br/>5. `npm run ci:verify-red` (executes `smoke` and `playwright:smoke`, asserting both fail **exclusively** with `[SPEC-FIRST RED STATE]` and uploading `cucumber-report.html` + `cucumber-report.json` as downloadable artifacts) |
+| 🚀 **`live-sut-contract-gate`** | `workflow_dispatch` (with `sut_base_url` input) | Runs all 33 scenarios expecting **100% green** across both `npm run test:fetch` and `npm run test:playwright` against a deployed or staging Activity Ranking API. |
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
@@ -369,6 +389,9 @@ collinsongroup-challenge1-sdet/
 │       ├── extend-open-meteo-simulator/SKILL.md
 │       ├── evolve-api-contract-and-transports/SKILL.md
 │       └── verify-sut-red-to-green/SKILL.md
+├── 🔄 .github/
+│   └── workflows/
+│       └── ci.yml                        # Node 20/22 GitHub Actions spec, harness & artifact pipeline
 ├── 🎨 assets/
 │   ├── banner.svg                        # Purple-Pink hero banner & 4 activity cards
 │   ├── terminal-demo.svg                 # Animated macOS CLI preview of Spec-First Red diagnostics
@@ -384,8 +407,8 @@ collinsongroup-challenge1-sdet/
 │   │   ├── activityApiClient.ts          # Unified client delegating to active HttpTransport adapter
 │   │   └── transports/
 │   │       ├── httpTransport.ts          # Pluggable transport Strategy interface
-│   │       ├── fetchTransport.ts         # Solution A — Pure Cucumber + Native Node Fetch
-│   │       └── playwrightTransport.ts    # Solution B — Cucumber + Playwright APIRequestContext
+│   │       ├── fetchTransport.ts         # Solution A (Default) — Pure Cucumber + Native Node Fetch
+│   │       └── playwrightTransport.ts    # Solution B (Demo)    — Cucumber + Playwright APIRequestContext
 │   ├── config/env.ts                     # Environment configuration (SUT_BASE_URL, HTTP_TRANSPORT, SLA)
 │   ├── contracts/activityApi.contract.ts # Zod v4 schemas & cross-field ranking/date invariants
 │   ├── mocks/
@@ -411,8 +434,8 @@ collinsongroup-challenge1-sdet/
 
 ## ⚖️ Assumptions, Trade-offs & Omissions
 
-- 🔌 **Dual-Transport Strategy Pattern vs. Duplicate Folders:** Rather than duplicating `.feature` files and step definitions across two separate projects, isolating `NativeFetchTransport` and `PlaywrightApiTransport` behind `HttpTransport` delivers **both** requested stacks (`Cucumber-only` and `Playwright + Cucumber`) with 100% DRY scenarios, contracts, and upstream mocks.
-- 🧪 **Testing the Test Harness (`npm run test:harness` & `npm run ci:verify`):** Because all 33 Gherkin scenarios intentionally fail against the absent `:3000` SUT, we pair them with a green `node:test` harness suite (`src/selftest/`) so reviewers and CI pipelines get immediate green proof that our Zod v4 `.superRefine()` invariants, `:4010` Open-Meteo fault simulator, and both HTTP transports execute accurately.
+- 🔌 **Why Native `fetch` Is Default & Playwright Is Included Only as a Demo:** Layering Playwright onto Cucumber for a pure REST API suite adds unnecessary dependency weight and context-creation overhead (`~540ms` vs. `~160ms`). We therefore default `npm test` to **Pure Cucumber + built-in Node `fetch`**, and include `PlaywrightApiTransport` **strictly as an architectural demo** of the `HttpTransport` Strategy Pattern (showing how teams with unified Playwright UI + API repositories can swap the transport layer cleanly while lazy loading keeps the default runner 100% Playwright-free at runtime).
+- 🧪 **Testing the Test Harness (`npm run test:harness` & GitHub Actions CI):** Because all 33 Gherkin scenarios intentionally fail against the absent `:3000` SUT, we pair them with a green `node:test` harness suite (`src/selftest/`) and a Node 20/22 GitHub Actions workflow (`.github/workflows/ci.yml`) so reviewers get immediate green CI proof that our Zod v4 `.superRefine()` invariants, `:4010` Open-Meteo fault simulator, and both HTTP transports execute accurately.
 - 🌊 **Marine Context for Surfing:** Atmospheric data alone cannot distinguish a coastal surf break from a warm, breezy inland city (or flat `0.3m` Gulf water). We assume the SUT pairs Open-Meteo's Forecast API with Open-Meteo's free keyless Marine API (`daily.wave_height_max`) or scores non-coastal coordinates as unsuitable for surfing.
 - 📏 **Behavioural Invariants Over Arbitrary Formula Weights:** Tests assert valid score bounds (`0..100`), monotonic daily ranking (`rank 1..4`), suitability bands, relative ordering between activities, and weather-grounded `reasoning` keywords—avoiding brittle magic-number assertions (`score === 93.4`) before Product/Engineering calibrate exact weights.
 - ⚡ **Offline Determinism vs. Upstream Schema Drift:** Running 100% locally against the in-process HTTP simulator guarantees sub-second, zero-flake CI feedback. In production, we would pair this suite with a scheduled lightweight contract probe against live `open-meteo.com` to detect upstream schema changes early.

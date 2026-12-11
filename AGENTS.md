@@ -47,7 +47,7 @@ npm run test:playwright
    - `ActivityApiClient` delegates all HTTP calls to the `HttpTransport` interface (`src/clients/transports/httpTransport.ts`).
    - Any new endpoint method or request option **must** work identically on both `NativeFetchTransport` (`fetchTransport.ts`) and `PlaywrightApiTransport` (`playwrightTransport.ts`).
    - Preserve lazy `require('./transports/playwrightTransport')` inside `createHttpTransport()` so `npm run test:fetch` runs with **zero Playwright modules loaded in memory**.
-   - Keep `playwright_skip_browser_download=true` in `.npmrc`—this is a pure API suite and never launches Chromium/Firefox/WebKit browsers.
+   - Never add `npx playwright install` to setup/CI scripts—`APIRequestContext` operates over Node's HTTP stack with zero browser binaries required.
 3. **Offline Deterministic Open-Meteo Wire Simulation (`src/mocks/`):**
    - Never call live `https://open-meteo.com` inside automated Cucumber runs.
    - All geocoding (`/v1/search`, `/v1/get`), 7-day meteorological (`/v1/forecast`), and coastal wave (`/v1/marine`) responses are served deterministically by `OpenMeteoMockServer` on `127.0.0.1:4010`.

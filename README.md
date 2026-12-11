@@ -34,7 +34,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3>🔌 Two HTTP Solutions, Zero Code Duplication</h3>
-      <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (zero browser binary downloads required via <code>.npmrc</code>).</p>
+      <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (pure Node HTTP stack—zero browser binary downloads needed).</p>
     </td>
     <td width="50%" valign="top">
       <h3>🤖 AI-Agent-Compatible &amp; CI-Verified</h3>
@@ -58,7 +58,7 @@
 ## 🚀 Quick Start & Dual-Engine Execution
 
 ```bash
-npm ci                    # Deterministic install (.npmrc skips 400MB Playwright browser binaries)
+npm ci                    # Deterministic install (zero browser binaries downloaded)
 npm run test:harness      # GREEN: Unit self-tests for Zod v4 schemas, :4010 Open-Meteo stub & both transports
 npm run ci:verify         # GREEN: Full CI gate (typecheck + dry-run + harness tests + dual red-state audit)
 
@@ -76,7 +76,7 @@ npm run test:playwright
 | **Adapter Implementation** | [`src/clients/transports/fetchTransport.ts`](./src/clients/transports/fetchTransport.ts) | [`src/clients/transports/playwrightTransport.ts`](./src/clients/transports/playwrightTransport.ts) |
 | **Underlying HTTP Engine** | Web-standard Node `fetch` + `AbortController` | `@playwright/test` `request.newContext()` (`APIRequestContext`) |
 | **Playwright Loaded in Memory?** | **No** (lazily bypassed at runtime) | **Yes** (disposed cleanly per scenario in `After` hook) |
-| **Browser Binaries Needed?** | None | None (`.npmrc` sets `playwright_skip_browser_download=true`) |
+| **Browser Binaries Needed?** | None | None (`@playwright/test` skips browsers unless `playwright install` is invoked) |
 | **Best Fit For** | Ultra-lean microservice CI pipelines with minimal runtime footprint | Squads standardizing on Playwright across unified UI + API E2E suites |
 
 <p align="center">
@@ -400,7 +400,6 @@ collinsongroup-challenge1-sdet/
 │       └── steps/                        # Declarative TypeScript step definitions
 ├── AGENTS.md                             # Root AI coding agent operational manual & guardrails
 ├── .env.example
-├── .npmrc                                # Skips unnecessary 400MB Playwright browser downloads
 ├── .nvmrc                                # Pins Node.js 20 LTS for reproducible local & CI runs
 ├── cucumber.js                           # Profiles: default, fetch, playwright, smoke, playwright:smoke
 ├── package-lock.json                     # Deterministic dependency lockfile for npm ci

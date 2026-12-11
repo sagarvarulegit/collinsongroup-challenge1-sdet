@@ -9,10 +9,12 @@
 [![Playwright](https://img.shields.io/badge/Playwright-APIRequestContext-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](./src/clients/transports/playwrightTransport.ts)
 [![Native Fetch](https://img.shields.io/badge/Native_Fetch-Zero_Dep_Engine-9333EA?style=for-the-badge&logo=node.js&logoColor=white)](./src/clients/transports/fetchTransport.ts)
 [![Zod](https://img.shields.io/badge/Zod_v4-Runtime_Contracts-E11D48?style=for-the-badge&logo=zod&logoColor=white)](./src/contracts/activityApi.contract.ts)
+[![AI Agents](https://img.shields.io/badge/AI_Agent_Ready-AGENTS.md_+_.agents-D946EF?style=for-the-badge)](./AGENTS.md)
 [![Scenarios](https://img.shields.io/badge/BDD_Coverage-33_Scenarios-EC4899?style=for-the-badge)](./features)
 
 <p>
   <a href="#-quick-start--dual-engine-execution"><kbd>🚀 Quick Start (Both Engines)</kbd></a>&nbsp;&nbsp;
+  <a href="#-ai-agent-native-framework-agentsmd--agents"><kbd>🤖 AI Agents &amp; Skills</kbd></a>&nbsp;&nbsp;
   <a href="#-architecture--open-meteo-wire-simulator"><kbd>🏗️ Architecture</kbd></a>&nbsp;&nbsp;
   <a href="#-frontend-ux-design-decisions"><kbd>🎯 Frontend UX</kbd></a>&nbsp;&nbsp;
   <a href="#-api-contract-specification-v1"><kbd>📡 API Contract</kbd></a>&nbsp;&nbsp;
@@ -33,14 +35,14 @@
       <p>Implements a clean <b>Strategy / Adapter Pattern</b> (<code>HttpTransport</code>) so all 33 Gherkin scenarios run seamlessly on either <b>Pure Cucumber + Native Node <code>fetch</code></b> (zero Playwright runtime footprint) or <b>Cucumber + Playwright <code>APIRequestContext</code></b> (zero browser binary downloads required via <code>.npmrc</code>).</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🧭 Frontend-First REST Contract</h3>
-      <p>Splits fast keystroke autocomplete (<code>GET /api/v1/locations</code>) from 7-day ranking lookups (<code>GET /api/v1/activities/rankings</code>) so UI typing never returns polymorphic payloads or burns forecast quota—with <code>locationId</code> homonym safety and <code>HTTP 300</code> ambiguity prompts.</p>
+      <h3>🤖 AI-Agent-Compatible Framework</h3>
+      <p>Ships with a root <a href="./AGENTS.md"><code>AGENTS.md</code></a> guardrail guide plus modular <a href="./.agents"><code>.agents/</code></a> personas and <code>SKILL.md</code> playbooks—allowing any coding agent (Cursor, Claude Code, Codex, Gemini CLI, Copilot) to extend specs or implement the backend SUT safely.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🌦️ In-Process Open-Meteo Simulator</h3>
-      <p>Local HTTP stub on <code>:4010</code> mirroring Open-Meteo's real Geocoding, 7-Day Forecast, and Marine schemas. Supports deterministic weather profiles, <code>503</code>/<code>429</code>/timeout fault injection, and bidirectional upstream call counting.</p>
+      <h3>🧭 Frontend-First REST &amp; Wire Simulator</h3>
+      <p>Splits fast keystroke autocomplete (<code>GET /api/v1/locations</code>) from 7-day ranking lookups (<code>GET /api/v1/activities/rankings</code>), backed by a local HTTP stub on <code>:4010</code> supporting <code>503</code>/<code>429</code>/timeout fault injection and bidirectional call spying.</p>
     </td>
     <td width="50%" valign="top">
       <h3>🔥 Strict Zod v4 &amp; Non-Obvious Traps</h3>
@@ -91,6 +93,20 @@ npm run test:playwright
 
 > [!TIP]
 > **Cross-Platform Profile & Env Switching:** Profiles (`-p fetch` / `-p playwright`) work identically on **Windows PowerShell, Windows CMD, macOS, and Linux** without extra shell wrappers. You can also set `HTTP_TRANSPORT=playwright` and `SUT_BASE_URL=http://127.0.0.1:3000` in `.env`!
+
+<img src="./assets/divider.svg" alt="" width="100%" />
+
+## 🤖 AI-Agent-Native Framework (`AGENTS.md` & `.agents/`)
+
+This repository follows the open **`AGENTS.md` + `.agents/skills/*/SKILL.md`** standard so coding agents (**Gemini CLI / Antigravity, Claude Code, OpenAI Codex, Cursor, Windsurf, and GitHub Copilot**) can author BDD specs, extend upstream weather simulations, or build the backend SUT without breaking architectural invariants (such as accidentally faking the absent SUT inside the test harness).
+
+| Artifact | Path | Purpose for Coding Agents |
+| :--- | :--- | :--- |
+| 🛡️ **Root Guardrails** | [`AGENTS.md`](./AGENTS.md) | Protects the intentional Spec-First Red State, mandates `typecheck` + `dry-run` + dual-engine gates, and routes tasks. |
+| 🥒 **Spec Architect Persona** | [`.agents/agents/bdd-spec-architect.md`](./.agents/agents/bdd-spec-architect.md) | Translates product/UX stories into declarative `Rule:` blocks and behavioural Gherkin invariants. |
+| ⚡ **Contract & Chaos Persona** | [`.agents/agents/contract-and-chaos-engineer.md`](./.agents/agents/contract-and-chaos-engineer.md) | Maintains Zod v4 `.superRefine()` schemas, Fetch/Playwright transport parity, and `:4010` fault hygiene. |
+| 🏗️ **SUT Builder Persona** | [`.agents/agents/sut-implementation-agent.md`](./.agents/agents/sut-implementation-agent.md) | Complete Red-to-Green blueprint enabling a backend coding agent to build the `:3000` microservice against `:4010`. |
+| 📘 **4 Modular `SKILL.md` Playbooks** | [`.agents/skills/`](./.agents/skills/) | `author-bdd-scenario` • `extend-open-meteo-simulator` • `evolve-api-contract-and-transports` • `verify-sut-red-to-green` |
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
@@ -338,6 +354,17 @@ All schemas and cross-field refinements live in [`src/contracts/activityApi.cont
 
 ```text
 collinsongroup-challenge1-sdet/
+├── 🤖 .agents/
+│   ├── README.md                         # Agent workspace index & prompt routing matrix
+│   ├── agents/                           # Specialized SDET & Backend SUT role personas
+│   │   ├── bdd-spec-architect.md
+│   │   ├── contract-and-chaos-engineer.md
+│   │   └── sut-implementation-agent.md
+│   └── skills/                           # Progressive-disclosure SKILL.md task playbooks
+│       ├── author-bdd-scenario/SKILL.md
+│       ├── extend-open-meteo-simulator/SKILL.md
+│       ├── evolve-api-contract-and-transports/SKILL.md
+│       └── verify-sut-red-to-green/SKILL.md
 ├── 🎨 assets/
 │   ├── banner.svg                        # Purple-Pink hero banner & 4 activity cards
 │   ├── terminal-demo.svg                 # Animated macOS CLI preview of Spec-First Red diagnostics
@@ -364,6 +391,7 @@ collinsongroup-challenge1-sdet/
 │       ├── world.ts                      # Custom Cucumber World & contract assertion helpers
 │       ├── hooks.ts                      # Simulator & Playwright context lifecycle + JSON trace attachments
 │       └── steps/                        # Declarative TypeScript step definitions
+├── AGENTS.md                             # Root AI coding agent operational manual & guardrails
 ├── .env.example
 ├── .npmrc                                # Skips unnecessary 400MB Playwright browser downloads
 ├── cucumber.js                           # Profiles: default, fetch, playwright, smoke, playwright:smoke
@@ -380,6 +408,6 @@ collinsongroup-challenge1-sdet/
 - 📏 **Behavioural Invariants Over Arbitrary Formula Weights:** Tests assert valid score bounds (`0..100`), monotonic daily ranking (`rank 1..4`), suitability bands, relative ordering between activities, and weather-grounded `reasoning` keywords—avoiding brittle magic-number assertions (`score === 93.4`) before Product/Engineering calibrate exact weights.
 - ⚡ **Offline Determinism vs. Upstream Schema Drift:** Running 100% locally against the in-process HTTP simulator guarantees sub-second, zero-flake CI feedback. In production, we would pair this suite with a scheduled lightweight contract probe against live `open-meteo.com` to detect upstream schema changes early.
 - 🎯 **Deliberate Functional Scope:** Secondary tie-breaking (when two activities share an identical score), HTTP caching headers (`Cache-Control` / `ETag` for popular cities), `Accept-Language` localization, and k6 load tests were intentionally kept outside this functional BDD specification.
-- 🤖 **AI-Assisted Engineering Workflow:** AI tooling accelerated Open-Meteo schema research, fixture curation, visual SVG documentation, and TypeScript scaffolding, while API contract boundaries, UX disambiguation flows, non-obvious weather traps (`42.5°C` clear-sky heatwave), and fault-injection assertions were deliberately architected and verified end-to-end against an isolated reference stub to ensure zero broken step bindings.
+- 🤖 **AI-Agent-Native Engineering Workflow:** In addition to using AI to accelerate Open-Meteo schema research, fixture curation, and visual SVG documentation, the repository itself is structured with [`AGENTS.md`](./AGENTS.md) and [`.agents/`](./.agents/) personas/skills so human engineers and coding agents share enforceable guardrails across specification authoring and Red-to-Green SUT delivery.
 
 <p align="right"><a href="#top">⬆️ Back to top</a></p>

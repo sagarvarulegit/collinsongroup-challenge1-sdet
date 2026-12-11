@@ -1,0 +1,98 @@
+name: BDD Specification & Harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sut_base_url:
+        description: 'Optional live Activity Ranking API URL (e.g. http://127.0.0.1:3000) to run full 33-scenario green contract gate'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  spec-and-harness-gate:
+    name: TypeScript, Harness Self-Tests & Dual-Engine Spec Gate (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20', '22']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies (.npmrc skips 400MB browser downloads)
+        run: npm ci
+
+      - name: Strict TypeScript & unused-code hygiene check
+        run: npm run typecheck
+
+      - name: Verify 100% Gherkin step bindings (33 scenarios / 181 steps)
+        run: npm run dry-run
+
+      - name: Run Harness Unit Self-Tests (Zod v4 contracts, Open-Meteo :4010 stub & both transports)
+        run: npm run test:harness
+
+      - name: Verify Dual-Engine Spec-First Red State & Diagnostic Reports (Fetch + Playwright)
+        run: npm run ci:verify-red
+
+      - name: Upload Cucumber HTML & JSON Diagnostic Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cucumber-spec-reports-node-${{ matrix.node-version }}
+          path: |
+            reports/cucumber-report.html
+            reports/cucumber-report.json
+          retention-days: 14
+
+  live-sut-contract-gate:
+    name: Full 33-Scenario Green Contract Gate (Against Live SUT)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.sut_base_url != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run 33 Scenarios via Solution A (Pure Cucumber + Native Fetch)
+        env:
+          SUT_BASE_URL: ${{ inputs.sut_base_url }}
+        run: npm run test:fetch
+
+      - name: Run 33 Scenarios via Solution B (Cucumber + Playwright APIRequestContext)
+        env:
+          SUT_BASE_URL: ${{ inputs.sut_base_url }}
+        run: npm run test:playwright
+
+      - name: Upload Live SUT Contract Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cucumber-live-sut-reports
+          path: |
+            reports/cucumber-report.html
+            reports/cucumber-report.json
+          retention-days: 14
